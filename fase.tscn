@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bcvojailafxm0"]
+
+[sub_resource type="GDScript" id="GDScript_7s7oq"]
+script/source = "extends Node2D
+
+const NOTE = preload(\"uid://dxpbwcw8lpnq6\")
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	while true:
+		spawn_note(randi_range(0,3))
+		await get_tree().create_timer(randf_range(0.2,2)).timeout
+
+func spawn_note(h):
+	var note = NOTE.instantiate()
+	add_child(note)
+	note.set_length(randi_range(25,300))
+	note.tecla = h
+	note.position.y = 30*h
+"
+
+[sub_resource type="GDScript" id="GDScript_rxs28"]
+script/source = "extends Node2D
+
+const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
+var lanes = [\"a\",\"b\",\"c\",\"d\"]
+var pressing = [null,null,null,null]
+
+func _input(event: InputEvent) -> void:
+	for i in 4: 
+		if event.is_action_pressed(lanes[i]):
+			var a = PRESSIONANDO.instantiate()
+			add_child(a)
+			a.position.y = 30*i
+			pressing[i] = a
+		elif event.is_action_released(lanes[i]):
+			pressing[i].release()
+"
+
+[node name="fase" type="Node2D" unique_id=2105742346]
+
+[node name="root" type="Node2D" parent="." unique_id=207692148]
+position = Vector2(1160, 500)
+script = SubResource("GDScript_7s7oq")
+
+[node name="ponteiro" type="Node2D" parent="." unique_id=1416045353]
+position = Vector2(200, 500)
+
+[node name="linha" type="ColorRect" parent="ponteiro" unique_id=1639688357]
+offset_top = -8.0
+offset_right = 2.0
+offset_bottom = 122.0
+color = Color(0, 0, 0, 1)
+
+[node name="impressora" type="Node2D" parent="ponteiro" unique_id=211345586]
+script = SubResource("GDScript_rxs28")

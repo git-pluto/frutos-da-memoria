@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://u62ga44okx78"]
+
+[sub_resource type="GDScript" id="GDScript_6ha53"]
+script/source = "extends Node2D
+
+@onready var color_rect: ColorRect = $ColorRect
+
+func _process(delta):
+	position.x -= delta*400
+	if holding:
+		color_rect.size.x+= delta*400
+	elif position.x+length < -1205:
+		queue_free()
+
+var length = 0
+var holding = true
+
+func release():
+	length = color_rect.size.x
+	holding = false
+"
+
+[node name="pressionando" type="Node2D" unique_id=1184258656]
+script = SubResource("GDScript_6ha53")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1924807612]
+offset_top = -1.0
+offset_bottom = 26.0

@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://bcvojailafxm0"]
 
+[ext_resource type="Texture2D" uid="uid://bp4ifvmemfxyq" path="res://aquarela.jpg" id="1_4o364"]
+[ext_resource type="Shader" uid="uid://b8h1s06jk3cli" path="res://shader.gdshader" id="1_ihpo2"]
+[ext_resource type="Texture2D" uid="uid://ilj5iihvrb1e" path="res://aquarela01.jpg" id="2_udkue"]
+
 [sub_resource type="GDScript" id="GDScript_7s7oq"]
 script/source = "extends Node2D
 
@@ -26,6 +30,10 @@ const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
 var lanes = [\"a\",\"b\",\"c\",\"d\"]
 var pressing = [null,null,null,null]
 
+@export var imagem_aquarela_da_silva: Sprite2D
+var progresso_da_silva : float = 0.0
+var incremento_da_silva : float = 0.01
+
 func _input(event: InputEvent) -> void:
 	for i in 4: 
 		if event.is_action_pressed(lanes[i]):
@@ -33,9 +41,29 @@ func _input(event: InputEvent) -> void:
 			add_child(a)
 			a.position.y = 30*i
 			pressing[i] = a
+			
+			revelar_pintura()
 		elif event.is_action_released(lanes[i]):
 			pressing[i].release()
+			
+func revelar_pintura():
+	if imagem_aquarela_da_silva:
+		progresso_da_silva = min(progresso_da_silva+ incremento_da_silva, 1.0)
+		imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", progresso_da_silva)
 "
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_udkue"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ihpo2"]
+noise = SubResource("FastNoiseLite_udkue")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihpo2"]
+shader = ExtResource("1_ihpo2")
+shader_parameter/textura_de_ruido = SubResource("NoiseTexture2D_ihpo2")
+shader_parameter/textura_do_papel = ExtResource("2_udkue")
+shader_parameter/quantidade_revelada = 0.0
+shader_parameter/suavidade_da_borda = 0.1
+shader_parameter/escala_das_manchas = 3.0
 
 [node name="fase" type="Node2D" unique_id=2105742346]
 
@@ -52,5 +80,13 @@ offset_right = 2.0
 offset_bottom = 122.0
 color = Color(0, 0, 0, 1)
 
-[node name="impressora" type="Node2D" parent="ponteiro" unique_id=211345586]
+[node name="impressora" type="Node2D" parent="ponteiro" unique_id=211345586 node_paths=PackedStringArray("imagem_aquarela_da_silva")]
 script = SubResource("GDScript_rxs28")
+imagem_aquarela_da_silva = NodePath("../Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="ponteiro" unique_id=1100499453]
+z_index = -1
+material = SubResource("ShaderMaterial_ihpo2")
+position = Vector2(376.3379, -175.46605)
+scale = Vector2(1.5552422, 1.549234)
+texture = ExtResource("1_4o364")

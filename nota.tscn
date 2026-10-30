@@ -4,9 +4,15 @@
 script/source = "extends Node2D
 
 @onready var color_rect = $ColorRect
+@onready var fase: Node2D = $\"../..\"
+
 
 var tecla = 0
 var length = 0
+var foi = false
+
+func _ready() -> void:
+	create_tween().tween_property(self,\"modulate\",Color.WHITE,0.8)
 
 func set_length(x):
 	length = x
@@ -14,11 +20,17 @@ func set_length(x):
 
 func _process(delta):
 	position.x -= delta*400
-	if position.x+length < -1205:
+	if position.x <= 0 and position.x+length >=0 and not fase.notas[tecla]:
+		fase.passnota(tecla,true)
+	if position.x+length <=0 and fase.notas[tecla] and not foi:
+		fase.passnota(tecla,false)
+		foi = true
+	elif position.x+length < -1205:
 		queue_free()
 "
 
 [node name="nota" type="Node2D" unique_id=732301908]
+modulate = Color(1, 1, 1, 0)
 script = SubResource("GDScript_33u4m")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=777077106]

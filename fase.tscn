@@ -14,18 +14,20 @@ script/source = "extends Node2D
 
 var notas = [false,false,false,false]
 var press = [false,false,false,false]
+@onready var camera: Camera2D = $Camera2D
 
 @onready var imagem_aquarela_da_silva: Sprite2D = $fundo
 @onready var particulas: Node2D = $particulas
 
-var pontuacao = 0
+var pontuacao = 10
 
 func _process(delta: float) -> void:
 	for i in 4:
 		if press[i] == true:
 			if notas[i] == press[i]: pontuacao += delta
 			else: pontuacao -= delta
-
+		else:
+			if notas[i] == true: pontuacao -= delta
 	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/10)
 
 #func revelar_pintura():
@@ -42,20 +44,20 @@ func dopress(index,value):
 	updatenota(index)
 
 func updatenota(index):
+	var errado = 0
+	for i in 4: if notas[i] != press[i]: errado += 1
+	camera.wrongness = errado
+	for i in particulas.get_child(index).get_children():
+		i.emitting = false
 	if notas[index]:
 		if press[index]:
 			particulas.get_child(index).get_child(0).emitting = true
-			particulas.get_child(index).get_child(1).emitting = false
 		else:
-			particulas.get_child(index).get_child(0).emitting = false
-			particulas.get_child(index).get_child(1).emitting = false
+			particulas.get_child(index).get_child(2).emitting = true
 	else:
 		if press[index]:
-			particulas.get_child(index).get_child(0).emitting = false
 			particulas.get_child(index).get_child(1).emitting = true
-		else:
-			particulas.get_child(index).get_child(0).emitting = false
-			particulas.get_child(index).get_child(1).emitting = false
+		else: pass
 "
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_udkue"]
@@ -107,6 +109,7 @@ const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
 var lanes = [\"a\",\"b\",\"c\",\"d\"]
 var pressing = [null,null,null,null]
 @onready var fase: Node2D = $\"../..\"
+@onready var camera: Camera2D = $\"../../Camera2D\"
 
 func _input(event: InputEvent) -> void:
 	for i in 4: 
@@ -116,9 +119,11 @@ func _input(event: InputEvent) -> void:
 			a.position.y = 30*i
 			pressing[i] = a
 			fase.dopress(i,true)
+			camera.zoom += Vector2(0.1,0.1)*0.02
 		elif event.is_action_released(lanes[i]):
 			pressing[i].release()
 			fase.dopress(i,false)
+			camera.zoom -= Vector2(0.1,0.1)*0.02
 "
 
 [sub_resource type="Curve" id="Curve_v5c45"]
@@ -127,6 +132,24 @@ point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_qcukj"]
 colors = PackedColorArray(1, 0.9333334, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_vyao0"]
+colors = PackedColorArray(0.105882354, 0, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_4eui0"]
+script/source = "extends Camera2D
+
+var wrongness = 0
+var pos = Vector2(576,324)
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if wrongness:
+		if position == pos:
+			position+= Vector2(0.65,0.65).rotated(randf_range(0,2)*PI)*wrongness
+		else: position = pos
+	else: position = pos
+"
 
 [node name="fase" type="Node2D" unique_id=2105742346]
 script = SubResource("GDScript_udkue")
@@ -206,6 +229,27 @@ scale_amount_max = 0.2
 scale_amount_curve = SubResource("Curve_v5c45")
 color_ramp = SubResource("Gradient_qcukj")
 
+[node name="missing" type="CPUParticles2D" parent="particulas/a" unique_id=1609373909]
+position = Vector2(-1, 0)
+emitting = false
+amount = 9
+texture = ExtResource("1_qcukj")
+lifetime = 0.12
+emission_shape = 3
+emission_rect_extents = Vector2(0, 10)
+direction = Vector2(-1, 0)
+spread = 88.43
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.03
+initial_velocity_max = 175.88
+angular_velocity_min = -1000.0
+angular_velocity_max = 1000.0
+angle_min = -342.5
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_v5c45")
+color_ramp = SubResource("Gradient_vyao0")
+
 [node name="b" type="Node2D" parent="particulas" unique_id=1763106719]
 position = Vector2(0, 30)
 
@@ -253,6 +297,27 @@ scale_amount_min = 0.2
 scale_amount_max = 0.2
 scale_amount_curve = SubResource("Curve_v5c45")
 color_ramp = SubResource("Gradient_qcukj")
+
+[node name="missing" type="CPUParticles2D" parent="particulas/b" unique_id=1393568952]
+position = Vector2(-1, 0)
+emitting = false
+amount = 9
+texture = ExtResource("1_qcukj")
+lifetime = 0.12
+emission_shape = 3
+emission_rect_extents = Vector2(0, 10)
+direction = Vector2(-1, 0)
+spread = 88.43
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.03
+initial_velocity_max = 175.88
+angular_velocity_min = -1000.0
+angular_velocity_max = 1000.0
+angle_min = -342.5
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_v5c45")
+color_ramp = SubResource("Gradient_vyao0")
 
 [node name="c" type="Node2D" parent="particulas" unique_id=906955852]
 position = Vector2(0, 60)
@@ -302,6 +367,27 @@ scale_amount_max = 0.2
 scale_amount_curve = SubResource("Curve_v5c45")
 color_ramp = SubResource("Gradient_qcukj")
 
+[node name="missing" type="CPUParticles2D" parent="particulas/c" unique_id=980404111]
+position = Vector2(-1, 0)
+emitting = false
+amount = 9
+texture = ExtResource("1_qcukj")
+lifetime = 0.12
+emission_shape = 3
+emission_rect_extents = Vector2(0, 10)
+direction = Vector2(-1, 0)
+spread = 88.43
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.03
+initial_velocity_max = 175.88
+angular_velocity_min = -1000.0
+angular_velocity_max = 1000.0
+angle_min = -342.5
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_v5c45")
+color_ramp = SubResource("Gradient_vyao0")
+
 [node name="d" type="Node2D" parent="particulas" unique_id=1419001099]
 position = Vector2(0, 90)
 
@@ -350,6 +436,27 @@ scale_amount_max = 0.2
 scale_amount_curve = SubResource("Curve_v5c45")
 color_ramp = SubResource("Gradient_qcukj")
 
+[node name="missing" type="CPUParticles2D" parent="particulas/d" unique_id=788381539]
+position = Vector2(-1, 0)
+emitting = false
+amount = 9
+texture = ExtResource("1_qcukj")
+lifetime = 0.12
+emission_shape = 3
+emission_rect_extents = Vector2(0, 10)
+direction = Vector2(-1, 0)
+spread = 88.43
+gravity = Vector2(0, 0)
+initial_velocity_min = 45.03
+initial_velocity_max = 175.88
+angular_velocity_min = -1000.0
+angular_velocity_max = 1000.0
+angle_min = -342.5
+scale_amount_min = 0.2
+scale_amount_max = 0.2
+scale_amount_curve = SubResource("Curve_v5c45")
+color_ramp = SubResource("Gradient_vyao0")
+
 [node name="Listrado2" type="Sprite2D" parent="." unique_id=2071598054]
 position = Vector2(602, 528)
 texture = ExtResource("5_v5c45")
@@ -366,3 +473,7 @@ texture = ExtResource("5_v5c45")
 position = Vector2(140.59999, 565.44995)
 scale = Vector2(-3.1685543, 1.9126674)
 texture = ExtResource("6_vyao0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=418597035]
+position = Vector2(576, 324)
+script = SubResource("GDScript_4eui0")

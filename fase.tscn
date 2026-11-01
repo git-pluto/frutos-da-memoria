@@ -14,9 +14,9 @@ script/source = "extends Node2D
 
 var notas = [false,false,false,false]
 var press = [false,false,false,false]
-@onready var camera: Camera2D = $Camera2D
+@onready var camera: Camera2D = $\"camera offset/camera\"
 
-@onready var imagem_aquarela_da_silva: Sprite2D = $fundo
+@onready var imagem_aquarela_da_silva: Sprite2D = $\"imagem de fundo\"
 @onready var particulas: Node2D = $particulas
 
 var pontuacao = 10
@@ -76,6 +76,18 @@ shader_parameter/quantidade_revelada = 1.0
 shader_parameter/suavidade_da_borda = 0.1
 shader_parameter/escala_das_manchas = 2.0000000475
 
+[sub_resource type="GDScript" id="GDScript_mtfop"]
+script/source = "extends Sprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var a := create_tween().set_loops().set_trans(Tween.TRANS_CIRC)
+	a.tween_interval(Global.rythm/2.0)
+	a.tween_property(self,\"skew\",0.01,Global.rythm).set_ease(Tween.EASE_OUT)
+	a.tween_property(self,\"skew\",-0.01,Global.rythm).set_ease(Tween.EASE_OUT)
+"
+
 [sub_resource type="GDScript" id="GDScript_7s7oq"]
 script/source = "extends Node2D
 
@@ -109,7 +121,7 @@ const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
 var lanes = [\"a\",\"b\",\"c\",\"d\"]
 var pressing = [null,null,null,null]
 @onready var fase: Node2D = $\"../..\"
-@onready var camera: Camera2D = $\"../../Camera2D\"
+@onready var camera: Camera2D = $\"../../camera offset/camera\"
 
 func _input(event: InputEvent) -> void:
 	for i in 4: 
@@ -136,6 +148,19 @@ colors = PackedColorArray(1, 0.9333334, 0, 1, 1, 0, 0, 1)
 [sub_resource type="Gradient" id="Gradient_vyao0"]
 colors = PackedColorArray(0.105882354, 0, 0, 1, 1, 0, 0, 1)
 
+[sub_resource type="GDScript" id="GDScript_vyao0"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	position.y -= 5
+	var a := create_tween().set_loops().set_trans(Tween.TRANS_CIRC)
+	a.tween_property(self,\"position:y\",5,Global.rythm/2.0).as_relative().set_ease(Tween.EASE_IN)
+	a.tween_property(self,\"position:y\",-5,Global.rythm/2.0).as_relative().set_ease(Tween.EASE_OUT)
+	
+"
+
 [sub_resource type="GDScript" id="GDScript_4eui0"]
 script/source = "extends Camera2D
 
@@ -146,7 +171,7 @@ var pos = Vector2(576,324)
 func _process(_delta: float) -> void:
 	if wrongness:
 		if position == pos:
-			position+= Vector2(0.65,0.65).rotated(randf_range(0,2)*PI)*wrongness
+			position+= Vector2(0.55,0.55).rotated(randf_range(0,2)*PI)*wrongness
 		else: position = pos
 	else: position = pos
 "
@@ -154,12 +179,13 @@ func _process(_delta: float) -> void:
 [node name="fase" type="Node2D" unique_id=2105742346]
 script = SubResource("GDScript_udkue")
 
-[node name="fundo" type="Sprite2D" parent="." unique_id=1100499453]
+[node name="imagem de fundo" type="Sprite2D" parent="." unique_id=1100499453]
 z_index = -1
 material = SubResource("ShaderMaterial_ihpo2")
 position = Vector2(606, 324.00003)
 scale = Vector2(0.28050172, 0.2620968)
 texture = ExtResource("3_qcukj")
+script = SubResource("GDScript_mtfop")
 
 [node name="root" type="Node2D" parent="." unique_id=207692148]
 position = Vector2(200, 500)
@@ -474,6 +500,9 @@ position = Vector2(140.59999, 565.44995)
 scale = Vector2(-3.1685543, 1.9126674)
 texture = ExtResource("6_vyao0")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=418597035]
+[node name="camera offset" type="Node2D" parent="." unique_id=1338486804]
+script = SubResource("GDScript_vyao0")
+
+[node name="camera" type="Camera2D" parent="camera offset" unique_id=418597035]
 position = Vector2(576, 324)
 script = SubResource("GDScript_4eui0")

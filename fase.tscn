@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c6pv76u112iey" path="res://primeirospassos0.png" id="3_qcukj"]
 [ext_resource type="Texture2D" uid="uid://bhva4q4nobouh" path="res://listrado.png" id="5_v5c45"]
 [ext_resource type="Texture2D" uid="uid://b47i2cn47beak" path="res://fading.png" id="6_vyao0"]
+[ext_resource type="AudioStream" uid="uid://b1vmvo1rsmate" path="res://YTSave.to_YouTube_Media_7MqRr_MS6Dc_Carmen-Miranda-Mamãe-eu-quero-HD_009_vbr.mp3" id="7_mtfop"]
 
 [sub_resource type="GDScript" id="GDScript_udkue"]
 script/source = "extends Node2D
@@ -91,51 +92,96 @@ func _ready() -> void:
 [sub_resource type="GDScript" id="GDScript_7s7oq"]
 script/source = "extends Node2D
 
-const NOTE = preload(\"uid://dxpbwcw8lpnq6\")
+var lanes = [\"a\", \"b\", \"c\", \"d\"]
 
-# Called when the node enters the scene tree for the first time.
-#func _ready():
-	#while true:
-		#spawn_note(randi_range(0,3),randi_range(25,300))
-		#await get_tree().create_timer(randf_range(0.2,2)).timeout
+@onready var fase = get_parent()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(\"ui_accept\"):
-		spawn_note(0,200)
-		spawn_note(1,200)
-		spawn_note(2,200)
-		spawn_note(3,200)
+	for i in range(4):
+		if event.is_action_pressed(lanes[i]):
+			print(\"Apertou a faixa: \", i)
+			fase.dopress(i, true)
 
-func spawn_note(h,l):
-	var note = NOTE.instantiate()
-	add_child(note)
-	note.set_length(l)
-	note.tecla = h
-	note.position = Vector2(960,30*h)
+		elif event.is_action_released(lanes[i]):
+			print(\"Soltou a faixa: \", i)
+			fase.dopress(i, false)
 "
 
 [sub_resource type="GDScript" id="GDScript_rxs28"]
 script/source = "extends Node2D
 
-const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
-var lanes = [\"a\",\"b\",\"c\",\"d\"]
-var pressing = [null,null,null,null]
-@onready var fase: Node2D = $\"../..\"
-@onready var camera: Camera2D = $\"../../camera offset/camera\"
+const NOTE = preload(\"uid://dxpbwcw8lpnq6\")
 
+@onready var fase: Node2D = $\"../..\"
+@onready var musica: AudioStreamPlayer = $\"../../AudioStreamPlayer\"
+
+const SPEED := 400.0
+const X_SPAWN := 960.0
+const X_HIT := 0.0
+const TRAVEL := (X_SPAWN - X_HIT) / SPEED
+
+const BPM := 145.145
+const BATIDA := 60.0 / BPM
+const INICIO := 0.120
+
+var chart = []
+
+var proxima := 0
+var ativas := []
+var estado := [false, false, false, false]
+
+func _ready() -> void:
+	var duracao := musica.stream.get_length()
+	var batida_atual := 8
+	var numero_nota := 0
+
+	while INICIO + BATIDA * batida_atual + 0.2 <= duracao:
+		chart.append({
+			\"t\": INICIO + BATIDA * batida_atual,
+			\"dur\": 0.2,
+			\"lane\": numero_nota % 4
+		})
+
+		batida_atual += 1
+		numero_nota += 1
+
+	musica.play()
+
+func song_time() -> float:
+	return musica.get_playback_position() \\
+		+ AudioServer.get_time_since_last_mix() \\
+		- AudioServer.get_output_latency()
+
+func _process(_delta: float) -> void:
+	var t := song_time()
+	while proxima < chart.size() and t >= chart[proxima][\"t\"] - TRAVEL:
+		var c = chart[proxima]
+		spawn_note(c)
+		ativas.append(c)
+		proxima += 1
+
+	var novo = [false, false, false, false]
+	for c in ativas:
+		if t >= c[\"t\"] and t <= c[\"t\"] + c[\"dur\"]:
+			novo[c[\"lane\"]] = true
+	for i in 4:
+		if novo[i] != estado[i]:
+			estado[i] = novo[i]
+			fase.passnota(i, novo[i])
+
+func spawn_note(c) -> void:
+	var note = NOTE.instantiate()
+	note.impressora = self
+	note.t_inicio = c[\"t\"]
+	add_child(note)
+	note.set_length(c[\"dur\"] * SPEED)
+	note.tecla = c[\"lane\"]
+	note.position = Vector2(X_SPAWN, 30 * c[\"lane\"])
+	
+	
 func _input(event: InputEvent) -> void:
-	for i in 4: 
-		if event.is_action_pressed(lanes[i]):
-			var a = PRESSIONANDO.instantiate()
-			add_child(a)
-			a.position.y = 30*i
-			pressing[i] = a
-			fase.dopress(i,true)
-			camera.zoom += Vector2(0.1,0.1)*0.02
-		elif event.is_action_released(lanes[i]):
-			pressing[i].release()
-			fase.dopress(i,false)
-			camera.zoom -= Vector2(0.1,0.1)*0.02
+	if event.is_action_pressed(\"ui_accept\") and not event.is_echo():
+		print(\"Batida: \", snappedf(song_time(), 0.01))
 "
 
 [sub_resource type="Curve" id="Curve_v5c45"]
@@ -506,3 +552,6 @@ script = SubResource("GDScript_vyao0")
 [node name="camera" type="Camera2D" parent="camera offset" unique_id=418597035]
 position = Vector2(576, 324)
 script = SubResource("GDScript_4eui0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=910993264]
+stream = ExtResource("7_mtfop")

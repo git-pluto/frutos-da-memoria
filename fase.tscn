@@ -20,16 +20,18 @@ var press = [false,false,false,false]
 @onready var imagem_aquarela_da_silva: Sprite2D = $\"imagem de fundo\"
 @onready var particulas: Node2D = $particulas
 
-var pontuacao = 10
+var pontuacao = 0
+var pontmax = 10
 
 func _process(delta: float) -> void:
 	for i in 4:
 		if press[i] == true:
-			if notas[i] == press[i]: pontuacao += delta
-			else: pontuacao -= delta
+			if notas[i] == press[i]: pontuacao += delta*3
+			else: pontuacao -= delta*2
 		else:
-			if notas[i] == true: pontuacao -= delta
-	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/10)
+			if notas[i] == true: pontuacao -= delta*1.5
+			else: pontuacao += delta/8
+	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/pontmax)
 
 #func revelar_pintura():
 	#if imagem_aquarela_da_silva:
@@ -99,11 +101,8 @@ var lanes = [\"a\", \"b\", \"c\", \"d\"]
 func _input(event: InputEvent) -> void:
 	for i in range(4):
 		if event.is_action_pressed(lanes[i]):
-			print(\"Apertou a faixa: \", i)
 			fase.dopress(i, true)
-
 		elif event.is_action_released(lanes[i]):
-			print(\"Soltou a faixa: \", i)
 			fase.dopress(i, false)
 "
 
@@ -114,6 +113,11 @@ const NOTE = preload(\"uid://dxpbwcw8lpnq6\")
 
 @onready var fase: Node2D = $\"../..\"
 @onready var musica: AudioStreamPlayer = $\"../../AudioStreamPlayer\"
+@onready var camera: Camera2D = $\"../../camera offset/camera\"
+
+const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
+var lanes = [\"a\",\"b\",\"c\",\"d\"]
+var pressing = [null,null,null,null]
 
 const SPEED := 400.0
 const X_SPAWN := 960.0
@@ -159,7 +163,7 @@ func _process(_delta: float) -> void:
 		spawn_note(c)
 		ativas.append(c)
 		proxima += 1
-
+	
 	var novo = [false, false, false, false]
 	for c in ativas:
 		if t >= c[\"t\"] and t <= c[\"t\"] + c[\"dur\"]:
@@ -177,11 +181,20 @@ func spawn_note(c) -> void:
 	note.set_length(c[\"dur\"] * SPEED)
 	note.tecla = c[\"lane\"]
 	note.position = Vector2(X_SPAWN, 30 * c[\"lane\"])
-	
-	
+
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(\"ui_accept\") and not event.is_echo():
-		print(\"Batida: \", snappedf(song_time(), 0.01))
+	for i in 4: 
+		if event.is_action_pressed(lanes[i]):
+			var a = PRESSIONANDO.instantiate()
+			add_child(a)
+			a.position.y = 30*i
+			pressing[i] = a
+			fase.dopress(i,true)
+			camera.zoom += Vector2(0.1,0.1)*0.02
+		elif event.is_action_released(lanes[i]):
+			pressing[i].release()
+			fase.dopress(i,false)
+			camera.zoom -= Vector2(0.1,0.1)*0.02
 "
 
 [sub_resource type="Curve" id="Curve_v5c45"]

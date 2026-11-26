@@ -4,11 +4,14 @@
 script/source = "extends Node2D
 
 @onready var color_rect = $ColorRect
+@onready var fase: Node2D = $\"../../..\"
 
 var tecla = 0
 var length = 0
 var t_inicio := 0.0
 var impressora: Node2D
+
+var foi = false
 
 const SPEED := 400.0
 
@@ -19,14 +22,20 @@ func set_length(x):
 	length = x
 	color_rect.size.x = x
 
-func _process(_delta):
-	position.x = (t_inicio - impressora.song_time()) * SPEED
-	if position.x + length < -1205:
+func _process(delta):
+	position.x -= delta*400
+	if position.x <= 0 and position.x+length >=0 and not fase.notas[tecla]:
+		fase.passnota(tecla,true)
+	if position.x+length <=0 and fase.notas[tecla] and not foi:
+		fase.passnota(tecla,false)
+		foi = true
+	elif position.x+length < -1205:
 		queue_free()
 "
 
 [node name="nota" type="Node2D" unique_id=732301908]
 modulate = Color(1, 1, 1, 0)
+z_index = -1
 script = SubResource("GDScript_33u4m")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=777077106]

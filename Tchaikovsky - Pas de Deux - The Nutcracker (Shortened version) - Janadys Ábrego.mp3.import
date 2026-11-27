@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dkjcxo1fy14rm"
+path="res://.godot/imported/Tchaikovsky - Pas de Deux - The Nutcracker (Shortened version) - Janadys Ábrego.mp3-6dfca4d0b405002f19fa10a5433b2708.mp3str"
+
+[deps]
+
+source_file="res://Tchaikovsky - Pas de Deux - The Nutcracker (Shortened version) - Janadys Ábrego.mp3"
+dest_files=["res://.godot/imported/Tchaikovsky - Pas de Deux - The Nutcracker (Shortened version) - Janadys Ábrego.mp3-6dfca4d0b405002f19fa10a5433b2708.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

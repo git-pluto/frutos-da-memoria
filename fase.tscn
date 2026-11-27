@@ -26,10 +26,10 @@ var pontmax = 10
 func _process(delta: float) -> void:
 	for i in 4:
 		if press[i] == true:
-			if notas[i] == press[i]: pontuacao += delta*3
+			if notas[i] and press[i]: pontuacao += delta*3
 			else: pontuacao -= delta*2
 		else:
-			if notas[i] == true: pontuacao -= delta*1.5
+			if notas[i]: pontuacao -= delta*1.5
 			else: pontuacao += delta/8
 	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/pontmax)
 
@@ -48,7 +48,7 @@ func dopress(index,value):
 
 func updatenota(index):
 	var errado = 0
-	for i in 4: if notas[i] != press[i]: errado += 1
+	for i in 4: if (notas[i] and not press[i]) or (not notas[i] and press[i]): errado += 1
 	camera.wrongness = errado
 	for i in particulas.get_child(index).get_children():
 		i.emitting = false
@@ -119,68 +119,58 @@ const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
 var lanes = [\"a\",\"b\",\"c\",\"d\"]
 var pressing = [null,null,null,null]
 
-const SPEED := 400.0
+var step = 0
+var lanedata = [
+	[1,0,0,0,0,1,0,0,0],
+	[0,1,0,0,0,0,0,1,0],
+	[0,0,1,0,0,0,0,0,1],
+	[0,0,0,1,0,0,1,0,0]
+	]
+var timedata = \\
+	[]
+var default_time = 60
+
 const X_SPAWN := 960.0
-const X_HIT := 0.0
-const TRAVEL := (X_SPAWN - X_HIT) / SPEED
-
-const BPM := 145.145
-const BATIDA := 60.0 / BPM
-const INICIO := 0.120
-
-var chart = []
-
-var proxima := 0
-var ativas := []
-var estado := [false, false, false, false]
 
 func _ready() -> void:
-	var duracao := musica.stream.get_length()
-	var batida_atual := 8
-	var numero_nota := 0
-
-	while INICIO + BATIDA * batida_atual + 0.2 <= duracao:
-		chart.append({
-			\"t\": INICIO + BATIDA * batida_atual,
-			\"dur\": 0.2,
-			\"lane\": numero_nota % 4
-		})
-
-		batida_atual += 1
-		numero_nota += 1
-
-	musica.play()
-
-func song_time() -> float:
-	return musica.get_playback_position() \\
-		+ AudioServer.get_time_since_last_mix() \\
-		- AudioServer.get_output_latency()
-
-func _process(_delta: float) -> void:
-	var t := song_time()
-	while proxima < chart.size() and t >= chart[proxima][\"t\"] - TRAVEL:
-		var c = chart[proxima]
-		spawn_note(c)
-		ativas.append(c)
-		proxima += 1
+	#musica.play()
 	
-	var novo = [false, false, false, false]
-	for c in ativas:
-		if t >= c[\"t\"] and t <= c[\"t\"] + c[\"dur\"]:
-			novo[c[\"lane\"]] = true
+	await get_tree().create_timer(0.3).timeout
+	
+	var longestlane = 0
 	for i in 4:
-		if novo[i] != estado[i]:
-			estado[i] = novo[i]
-			fase.passnota(i, novo[i])
+		if len(lanedata[i]) > longestlane: longestlane = len(lanedata[i])
+	
+	while true:
+		for i in 4:
+			var time = parsedata(lanedata[i])
+			if time != 0: spawn_note(time,i)
+		await get_tree().create_timer(parsetime(1)*(1.0/Global.SPEED)).timeout # this is somehow wrong
+		step+=1
+		if step > longestlane: break
 
-func spawn_note(c) -> void:
+func parsedata(arr:Array):
+	if step >= len(arr): return 0 # caso a musica ja tenha acabado
+	if (step == 0 and arr[0] == 1) or (step > 0 and arr[step] and not arr[step-1]): # caso seja o inicio de uma nota
+		var le = 1
+		while step+le < len(arr) and arr[step+le]: le+=1
+		return parsetime(le)
+	return 0
+
+func parsetime(n): # retorna o tempo de agora (1) somado com os proximos N tempos
+	var sum = 0
+	for i in n:
+		if len(timedata)>step+i and timedata[step+i]: sum+=timedata[step+i]
+		else: sum+=default_time
+	return sum
+
+func spawn_note(le,la) -> void:
 	var note = NOTE.instantiate()
 	note.impressora = self
-	note.t_inicio = c[\"t\"]
 	add_child(note)
-	note.set_length(c[\"dur\"] * SPEED)
-	note.tecla = c[\"lane\"]
-	note.position = Vector2(X_SPAWN, 30 * c[\"lane\"])
+	note.set_length(le)
+	note.tecla = la
+	note.position = Vector2(X_SPAWN, 30*la)
 
 func _input(event: InputEvent) -> void:
 	for i in 4: 
@@ -239,7 +229,7 @@ func _process(_delta: float) -> void:
 script = SubResource("GDScript_udkue")
 
 [node name="imagem de fundo" type="Sprite2D" parent="." unique_id=1100499453]
-z_index = -1
+z_index = -2
 material = SubResource("ShaderMaterial_ihpo2")
 position = Vector2(606, 324.00003)
 scale = Vector2(0.28050172, 0.2620968)

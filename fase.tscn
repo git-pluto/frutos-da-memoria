@@ -121,10 +121,10 @@ var pressing = [null,null,null,null]
 
 var step = 0
 var lanedata = [
-	\"1001011110100001000011110\",
-	\"1001010000100001000010010\",
-	\"1111011100100001000010010\",
-	\"1001011110111101111011110\"
+	\"0\",
+	\"0\",
+	\"0\",
+	\"0\"
 	]
 var timedata = \\
 	[]
@@ -134,12 +134,22 @@ var default_time = 60
 const X_SPAWN := 960.0
 
 func _ready() -> void:
-	#musica.play()
+	gerar(\"coracao partido\")
+
+@onready var imagem_de_fundo: Sprite2D = $\"../../imagem de fundo\"
+
+func gerar(qual_fase):
+	
+	imagem_de_fundo.texture = load(Global.musicdata[qual_fase][\"imagem\"])
+	musica.stream = load(Global.musicdata[qual_fase][\"musica\"])
+	musica.play(Global.musicdata[qual_fase][\"inicio\"]+(Global.musicdata[qual_fase][\"avanco debug\"]*0.01))
+	timedata = Global.musicdata[qual_fase][\"tempos\"]
 	
 	var spawning_offset = 0
 	
 	for i in 4:
-		lanedata[i] = Array(lanedata[i].split(\"\"))
+		lanedata[i] = Array(Global.musicdata[qual_fase][\"notas\"][i].split(\"\"))
+		while lanedata[i].has(\"/\"): lanedata[i].erase(\"/\")
 		for f in len(lanedata[i]):
 			lanedata[i][f] = int(lanedata[i][f])
 	
@@ -162,7 +172,8 @@ func _ready() -> void:
 		if step > longestlane: break
 	if instant_spawning:
 		for i in get_children():
-			i.position.x += -960+960.0/Global.width_range
+			i.position.x += -960+(960.0-Global.musicdata[qual_fase][\"avancar notas\"]\\
+			-Global.musicdata[qual_fase][\"avanco debug\"])/Global.width_range
 	print(\"todas as notas criadas\")
 
 func parsedata(arr:Array):

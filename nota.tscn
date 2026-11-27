@@ -10,16 +10,15 @@ var tecla = 0
 var length = 0
 var impressora: Node2D
 
-func _ready() -> void:
-	create_tween().tween_property(self, \"modulate\", Color.WHITE, 0.8)
-
 func set_length(x):
 	length = x/Global.width_range
 	color_rect.size.x = x/Global.width_range
 
 func _process(delta): # 100 pixels por segundo
 	position.x -= delta*Global.SPEED/Global.width_range
-	#if position.x > 0 and foi: foi = false # 
+	
+	if modulate == Color.TRANSPARENT and position.x < get_parent().X_SPAWN:
+		create_tween().tween_property(self, \"modulate\", Color.WHITE, 0.8)
 	if position.x <= 0 and position.x+length >=0 and not fase.notas[tecla]: # se a notia estiver ativamente passando
 		fase.passnota(tecla,self)
 	if (position.x+length <=0 or position.x > 0) and fase.notas[tecla] and fase.notas[tecla] == self: # se a nota ja passou

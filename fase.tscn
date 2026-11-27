@@ -121,19 +121,27 @@ var pressing = [null,null,null,null]
 
 var step = 0
 var lanedata = [
-	[1,0,0,0,0,1,0,0,0],
-	[0,1,0,0,0,0,0,1,0],
-	[0,0,1,0,0,0,0,0,1],
-	[0,0,0,1,0,0,1,0,0]
+	\"1001011110100001000011110\",
+	\"1001010000100001000010010\",
+	\"1111011100100001000010010\",
+	\"1001011110111101111011110\"
 	]
 var timedata = \\
 	[]
+var instant_spawning = true
 var default_time = 60
 
 const X_SPAWN := 960.0
 
 func _ready() -> void:
 	#musica.play()
+	
+	var spawning_offset = 0
+	
+	for i in 4:
+		lanedata[i] = Array(lanedata[i].split(\"\"))
+		for f in len(lanedata[i]):
+			lanedata[i][f] = int(lanedata[i][f])
 	
 	await get_tree().create_timer(0.3).timeout
 	
@@ -144,10 +152,18 @@ func _ready() -> void:
 	while true:
 		for i in 4:
 			var time = parsedata(lanedata[i])
-			if time != 0: spawn_note(time,i)
-		await get_tree().create_timer(parsetime(1)*(1.0/Global.SPEED)).timeout # this is somehow wrong
+			if time != 0: spawn_note(time,i,spawning_offset)
+		
+		if instant_spawning:
+			spawning_offset += (parsetime(1)*(1.0/Global.SPEED)*100)/Global.width_range
+		else:
+			await get_tree().create_timer(parsetime(1)*(1.0/Global.SPEED)).timeout # this is somehow wrong
 		step+=1
 		if step > longestlane: break
+	if instant_spawning:
+		for i in get_children():
+			i.position.x += -960+960.0/Global.width_range
+	print(\"todas as notas criadas\")
 
 func parsedata(arr:Array):
 	if step >= len(arr): return 0 # caso a musica ja tenha acabado
@@ -164,13 +180,13 @@ func parsetime(n): # retorna o tempo de agora (1) somado com os proximos N tempo
 		else: sum+=default_time
 	return sum
 
-func spawn_note(le,la) -> void:
+func spawn_note(le,la,spoffset = 0) -> void:
 	var note = NOTE.instantiate()
 	note.impressora = self
 	add_child(note)
 	note.set_length(le)
 	note.tecla = la
-	note.position = Vector2(X_SPAWN, 30*la)
+	note.position = Vector2(X_SPAWN+spoffset, 30*la)
 
 func _input(event: InputEvent) -> void:
 	for i in 4: 

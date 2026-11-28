@@ -176,6 +176,10 @@ func gerar(qual_fase):
 			i.position.x += -960+(960.0-Global.musicdata[qual_fase][\"avancar notas\"]\\
 			-Global.musicdata[qual_fase][\"avanco debug\"])/Global.width_range
 	print(\"todas as notas criadas\")
+	
+	await get_tree().create_timer(Global.musicdata[qual_fase][\"final\"]-(Global.musicdata[qual_fase][\"avanco debug\"]*0.01)).timeout
+	print(\"musica encerrada\")
+	create_tween().tween_property(musica,\"volume_linear\",0,0.5)
 
 func parsedata(arr:Array):
 	if step >= len(arr): return 0 # caso a musica ja tenha acabado

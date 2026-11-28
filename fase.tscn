@@ -135,7 +135,7 @@ var default_time = 60
 const X_SPAWN := 960.0
 
 func _ready() -> void:
-	gerar(\"coracao partido\")
+	gerar(Global.atualfase)
 
 @onready var imagem_de_fundo: Sprite2D = $\"../../imagem de fundo\"
 
@@ -145,6 +145,7 @@ func gerar(qual_fase):
 	musica.stream = load(Global.musicdata[qual_fase][\"musica\"])
 	musica.play(Global.musicdata[qual_fase][\"inicio\"]+(Global.musicdata[qual_fase][\"avanco debug\"]*0.01))
 	timedata = Global.musicdata[qual_fase][\"tempos\"]
+	fase.pontmax = Global.musicdata[qual_fase][\"max\"]
 	
 	var spawning_offset = 0
 	
@@ -179,7 +180,8 @@ func gerar(qual_fase):
 	
 	await get_tree().create_timer(Global.musicdata[qual_fase][\"final\"]-(Global.musicdata[qual_fase][\"avanco debug\"]*0.01)).timeout
 	print(\"musica encerrada\")
-	create_tween().tween_property(musica,\"volume_linear\",0,0.5)
+	print(fase.pontuacao)
+	create_tween().tween_property(musica,\"volume_linear\",0,5)
 
 func parsedata(arr:Array):
 	if step >= len(arr): return 0 # caso a musica ja tenha acabado

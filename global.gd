@@ -4,6 +4,8 @@ var SPEED = 100
 var width_range = 0.7
 var rythm = 2
 
+var velocidade_musica : float = 1.0
+
 var musicdata = {
 	"coracao partido" = {
 		"musica": "res://Tchaikovsky - Swan Lake (Swan Theme) - pianushko.mp3",

@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="frutos da memoria"
-run/main_scene="uid://bcvojailafxm0"
+run/main_scene="uid://c8ebibwjcnxt5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://ook8kcqjxm6n"
 
 [autoload]
 

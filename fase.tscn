@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
 		else:
 			if notas[i]: pontuacao -= delta*1.5
 			else: pontuacao += delta/8
+	if pontuacao < 0: pontuacao = 0
 	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/pontmax)
 
 #func revelar_pintura():

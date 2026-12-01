@@ -1,7 +1,9 @@
 extends Control
 signal selecionada
 
-@export_file("*.tscn") var cena: String = ""
+const FASE = preload("res://fase.tscn")
+
+@export var chave = ""
 @export var inclinacao_graus := 0.0
 
 const ESCALA_HOVER := 1.06
@@ -16,24 +18,18 @@ func _ready() -> void:
 	mouse_entered.connect(_hover.bind(true))
 	mouse_exited.connect(_hover.bind(false))
 
-func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton \
-			and event.button_index == MOUSE_BUTTON_LEFT \
-			and event.pressed:
-		accept_event()
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("lclick") and ishover:
 		_abrir()
 
 func _abrir() -> void:
 	selecionada.emit()
-	if cena.is_empty():
-		push_warning("Polaroid '%s' ainda não tem cena definida." % name)
-		return
-	if not ResourceLoader.exists(cena):
-		push_warning("Polaroid '%s': cena não encontrada: %s" % [name, cena])
-		return
-	get_tree().change_scene_to_file(cena)
+	get_tree().change_scene_to_packed(FASE)
+
+var ishover = false
 
 func _hover(entrou: bool) -> void:
+	ishover = entrou
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

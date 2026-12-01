@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://d1dvjvpqbxr8n"]
+
+[ext_resource type="PackedScene" uid="uid://b10wx10duxvie" path="res://opcoes.tscn" id="1_jd2x8"]
+
+[sub_resource type="GDScript" id="GDScript_7ms4c"]
+resource_name = "menu_pausa.gd"
+script/source = "extends CanvasLayer
+
+@onready var painel_pausa = $PainelPausa
+@onready var tela_opcoes = $Opcoes
+
+func _ready() -> void:
+	painel_pausa.visible = false
+	tela_opcoes.visible = false
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"ui_cancel\"):
+		if tela_opcoes.visible:
+			tela_opcoes.visible = false
+		else:
+			alternar_pausa()
+
+func alternar_pausa() -> void:
+	var esta_pausado = not get_tree().paused
+	get_tree().paused = esta_pausado
+	painel_pausa.visible = esta_pausado
+
+func _on_btn_engrenagem_pressed() -> void:
+	alternar_pausa()
+
+func _on_btn_continuar_pressed() -> void:
+	alternar_pausa()
+
+func _on_btn_reiniciar_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+func _on_btn_opcoes_pressed() -> void:
+	tela_opcoes.visible = true
+
+func _on_btn_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(\"res://menu_inicial.tscn\")
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
+font_size = 36
+
+[node name="MenuPausa" type="CanvasLayer" unique_id=167867501]
+process_mode = 3
+script = SubResource("GDScript_7ms4c")
+
+[node name="BtnEngrenagem" type="Button" parent="." unique_id=53962557]
+custom_minimum_size = Vector2(50, 50)
+offset_left = 6.0
+offset_top = 7.0
+offset_right = 56.0
+offset_bottom = 57.0
+text = "⚙"
+
+[node name="PainelPausa" type="ColorRect" parent="." unique_id=589914041]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 227.0
+offset_top = 64.0
+offset_right = -259.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.41981313, 0.41981313, 0.4198131, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PainelPausa" unique_id=1413731226]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -20.0
+offset_right = 150.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="PainelPausa/VBoxContainer" unique_id=1027382938]
+layout_mode = 2
+text = "JOGO PAUSADO"
+label_settings = SubResource("LabelSettings_7ms4c")
+horizontal_alignment = 1
+
+[node name="BtnContinuar" type="Button" parent="PainelPausa/VBoxContainer" unique_id=865980240]
+layout_mode = 2
+text = "Continuar"
+
+[node name="BtnReiniciar" type="Button" parent="PainelPausa/VBoxContainer" unique_id=1797398324]
+layout_mode = 2
+text = "Reiniciar Fase"
+
+[node name="BtnOpcoes" type="Button" parent="PainelPausa/VBoxContainer" unique_id=882858664]
+layout_mode = 2
+text = "Opções"
+
+[node name="BtnMenu" type="Button" parent="PainelPausa/VBoxContainer" unique_id=1758490172]
+layout_mode = 2
+text = "Voltar ao Menu"
+
+[node name="Opcoes" parent="." unique_id=1603848645 instance=ExtResource("1_jd2x8")]
+
+[connection signal="pressed" from="BtnEngrenagem" to="." method="_on_btn_engrenagem_pressed"]
+[connection signal="pressed" from="PainelPausa/VBoxContainer/BtnContinuar" to="." method="_on_btn_continuar_pressed"]
+[connection signal="pressed" from="PainelPausa/VBoxContainer/BtnReiniciar" to="." method="_on_btn_reiniciar_pressed"]
+[connection signal="pressed" from="PainelPausa/VBoxContainer/BtnOpcoes" to="." method="_on_btn_opcoes_pressed"]
+[connection signal="pressed" from="PainelPausa/VBoxContainer/BtnMenu" to="." method="_on_btn_menu_pressed"]

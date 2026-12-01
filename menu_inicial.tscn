@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c8ebibwjcnxt5"]
+
+[ext_resource type="PackedScene" uid="uid://b10wx10duxvie" path="res://opcoes.tscn" id="1_u4fxu"]
+[ext_resource type="PackedScene" uid="uid://d1r70s8e1yfij" path="res://creditos.tscn" id="2_3exob"]
+
+[sub_resource type="GDScript" id="GDScript_3k6gv"]
+resource_name = "menu_inicial.gd"
+script/source = "extends Control
+
+@onready var tela_opcoes = $Opcoes
+@onready var tela_creditos = $Creditos
+
+func _ready() -> void:
+	Engine.time_scale = 1.0
+	tela_opcoes.visible = false
+
+func _on_btn_jogar_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://fase.tscn\")
+
+func _on_btn_opcoes_pressed() -> void:
+	tela_opcoes.visible = true
+
+func _on_btn_sair_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_btn_creditos_pressed() -> void:
+	tela_creditos.visible = true
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[node name="MenuInicial" type="Control" unique_id=1765001824]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_3k6gv")
+metadata/_edit_vertical_guides_ = [-182.0]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=174365335]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.5
+offset_top = -43.5
+offset_right = 219.5
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="BtnJogar" type="Button" parent="VBoxContainer" unique_id=1250742884]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "JOGAR"
+
+[node name="BtnOpcoes" type="Button" parent="VBoxContainer" unique_id=1661892384]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "OPÇÕES"
+
+[node name="BtnCreditos" type="Button" parent="VBoxContainer" unique_id=66755504]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "CRÉDITOS"
+
+[node name="BtnSair" type="Button" parent="VBoxContainer" unique_id=1215036621]
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+size_flags_vertical = 4
+text = "SAIR"
+
+[node name="titulo" type="Label" parent="." unique_id=1521695078]
+layout_mode = 0
+offset_left = 356.5
+offset_right = 795.5
+offset_bottom = 137.0
+grow_horizontal = 2
+text = "Frutos da Memória
+"
+label_settings = SubResource("LabelSettings_7ms4c")
+horizontal_alignment = 1
+
+[node name="Opcoes" parent="." unique_id=1603848645 instance=ExtResource("1_u4fxu")]
+visible = false
+layout_mode = 1
+
+[node name="Creditos" parent="." unique_id=2147283248 instance=ExtResource("2_3exob")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="VBoxContainer/BtnJogar" to="." method="_on_btn_jogar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnOpcoes" to="." method="_on_btn_opcoes_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnCreditos" to="." method="_on_btn_creditos_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnSair" to="." method="_on_btn_sair_pressed"]

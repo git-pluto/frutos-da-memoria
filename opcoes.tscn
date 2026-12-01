@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://b10wx10duxvie"]
+
+[sub_resource type="GDScript" id="GDScript_j3pel"]
+resource_name = "opcoes.gd"
+script/source = "extends Control
+
+@onready var slider_audio = find_child(\"SliderAudio\")
+@onready var slider_musica = find_child(\"SliderMusica\")
+@onready var opcao_velocidade = find_child(\"OpcaoVelocidade\")
+
+var volume_audio_salvo : float = 1.0
+var volume_musica_salvo : float = 1.0
+var indice_velocidade_salvo : int = 0
+var velocidade_base : float = 0.0
+
+
+func _ready() -> void:
+	velocidade_base = Global.SPEED
+	atualizar_interface()
+
+func atualizar_interface() -> void:
+	if slider_audio:
+		slider_audio.value = volume_audio_salvo
+	if slider_musica:
+		slider_musica.value = volume_musica_salvo
+	if opcao_velocidade:
+		opcao_velocidade.selected = indice_velocidade_salvo
+
+func aplicar_configuracoes() -> void:
+	# aplica o volume geral (Master)
+	var bus_master = AudioServer.get_bus_index(\"Master\")
+	AudioServer.set_bus_volume_db(bus_master, linear_to_db(volume_audio_salvo))
+	
+	# aplica o volume da música (Musica)
+	var bus_musica = AudioServer.get_bus_index(\"Musica\")
+	if bus_musica != -1:
+		AudioServer.set_bus_volume_db(bus_musica, linear_to_db(volume_musica_salvo))
+	
+	# aplica a velocidade (0 = 1x, 1 = 1.5x, 2 = 2x)
+	var multiplicador = 1.0
+	if indice_velocidade_salvo == 1:
+		multiplicador = 1.5
+	elif indice_velocidade_salvo == 2:
+		multiplicador = 2.0
+		
+	#Global.SPEED = velocidade_base * multiplicador
+	Global.velocidade_musica = multiplicador
+
+func _on_btn_salvar_pressed() -> void:
+	if slider_audio:
+		volume_audio_salvo = slider_audio.value
+	if slider_musica:
+		volume_musica_salvo = slider_musica.value
+	if opcao_velocidade:
+		indice_velocidade_salvo = opcao_velocidade.selected
+		
+	aplicar_configuracoes()
+	visible = false
+
+func _on_btn_cancelar_pressed() -> void:
+	atualizar_interface()
+	visible = false
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
+font_size = 36
+
+[node name="Opcoes" type="Control" unique_id=1603848645]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_j3pel")
+
+[node name="FundoEscuro" type="ColorRect" parent="." unique_id=661719828]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.48962224, 0.48962224, 0.48962218, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1756258740]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="titulo" type="Label" parent="VBoxContainer" unique_id=150263616]
+layout_mode = 2
+text = "OPÇÕES"
+label_settings = SubResource("LabelSettings_7ms4c")
+horizontal_alignment = 1
+
+[node name="volumeAudio" type="Label" parent="VBoxContainer" unique_id=309558243]
+layout_mode = 2
+text = "Volume do Áudio"
+horizontal_alignment = 1
+
+[node name="SliderAudio" type="HSlider" parent="VBoxContainer" unique_id=1441173061]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="volumeMusica" type="Label" parent="VBoxContainer" unique_id=2080716275]
+layout_mode = 2
+text = "Volume da Música"
+horizontal_alignment = 1
+
+[node name="SliderMusica" type="HSlider" parent="VBoxContainer" unique_id=1151303140]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="velocidadeMusica" type="Label" parent="VBoxContainer" unique_id=1343463397]
+layout_mode = 2
+text = "Velocidade da Música"
+horizontal_alignment = 1
+
+[node name="OpcaoVelocidade" type="OptionButton" parent="VBoxContainer" unique_id=328280796]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Velocidade 1x"
+popup/item_0/id = 0
+popup/item_1/text = "Velocidade 1.5x"
+popup/item_1/id = 1
+popup/item_2/text = "Velocidade 2x"
+popup/item_2/id = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=18119146]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnCancelar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=901804525]
+layout_mode = 2
+text = "Cancelar"
+
+[node name="BtnSalvar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2042752237]
+layout_mode = 2
+text = "Salvar"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnCancelar" to="." method="_on_btn_cancelar_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnSalvar" to="." method="_on_btn_salvar_pressed"]

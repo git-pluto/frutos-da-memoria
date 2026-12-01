@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bcvojailafxm0"]
 
+[ext_resource type="PackedScene" uid="uid://d1dvjvpqbxr8n" path="res://menu_pausa.tscn" id="1_6nugs"]
 [ext_resource type="Shader" uid="uid://b8h1s06jk3cli" path="res://shader.gdshader" id="1_ihpo2"]
 [ext_resource type="Texture2D" uid="uid://8jny1tt3353j" path="res://fundos/square.png" id="1_qcukj"]
 [ext_resource type="Texture2D" uid="uid://cc4m1njnidtyj" path="res://fundos/branco.png" id="2_udkue"]
@@ -151,6 +152,8 @@ func gerar(qual_fase):
 	
 	imagem_de_fundo.texture = load(Global.musicdata[qual_fase][\"imagem\"])
 	musica.stream = load(Global.musicdata[qual_fase][\"musica\"])
+	musica.pitch_scale = Global.velocidade_musica
+	Engine.time_scale = Global.velocidade_musica
 	musica.play(Global.musicdata[qual_fase][\"inicio\"]+(Global.musicdata[qual_fase][\"avanco debug\"]*0.01))
 	timedata = Global.musicdata[qual_fase][\"tempos\"]
 	fase.pontmax = Global.musicdata[qual_fase][\"max\"]
@@ -270,6 +273,8 @@ func _process(_delta: float) -> void:
 
 [node name="fase" type="Node2D" unique_id=2105742346]
 script = SubResource("GDScript_udkue")
+
+[node name="MenuPausa" parent="." unique_id=167867501 instance=ExtResource("1_6nugs")]
 
 [node name="imagem de fundo" type="Sprite2D" parent="." unique_id=1100499453]
 z_index = -2
@@ -607,3 +612,4 @@ script = SubResource("GDScript_4eui0")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=910993264]
 stream = ExtResource("7_mtfop")
+bus = &"Musica"

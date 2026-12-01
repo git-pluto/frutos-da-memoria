@@ -17,7 +17,8 @@ void fragment() {
     vec4 cor_da_imagem = texture(TEXTURE, UV);
     vec4 cor_do_papel = texture(textura_do_papel, UV);
     
-    // multiplica o UV pra encolher as manchas
+    // multiplica o uv (x,y) pra encolher as manchas
+	//COLOR = texture(TEXTURE, UV);
     float valor_do_ruido = texture(textura_de_ruido, UV * escala_das_manchas).r;
     
     // calcula a distância do babadp do pixel atual até o centro da tela ui
@@ -26,6 +27,7 @@ void fragment() {
     float revelacao_ajustada = (quantidade_revelada * 2.0) - distancia_do_centro;
     
     //calcula o babado la da mistura 
+	//smootgstep = (min, max, x)
     float mistura = smoothstep(valor_do_ruido - suavidade_da_borda, valor_do_ruido + suavidade_da_borda, revelacao_ajustada);
     
     //aplica cor

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8jny1tt3353j"
-path="res://.godot/imported/square.png-51b8b31f216285d75f625619e7157806.ctex"
+path="res://.godot/imported/square.png-744236cccc75e20f1091d2c9271fe561.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://square.png"
-dest_files=["res://.godot/imported/square.png-51b8b31f216285d75f625619e7157806.ctex"]
+source_file="res://fundos/square.png"
+dest_files=["res://.godot/imported/square.png-744236cccc75e20f1091d2c9271fe561.ctex"]
 
 [params]
 

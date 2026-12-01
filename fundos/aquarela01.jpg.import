@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp4ifvmemfxyq"
-path="res://.godot/imported/aquarela.jpg-f0485e1c8e556cab15c79afcf5317704.ctex"
+uid="uid://ilj5iihvrb1e"
+path="res://.godot/imported/aquarela01.jpg-79a141202277350ff328f4060c634795.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aquarela.jpg"
-dest_files=["res://.godot/imported/aquarela.jpg-f0485e1c8e556cab15c79afcf5317704.ctex"]
+source_file="res://fundos/aquarela01.jpg"
+dest_files=["res://.godot/imported/aquarela01.jpg-79a141202277350ff328f4060c634795.ctex"]
 
 [params]
 

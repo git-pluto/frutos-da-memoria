@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b47i2cn47beak"
-path="res://.godot/imported/fading.png-ea08bdec0de33f3733951a79158ee6a4.ctex"
+uid="uid://c6pv76u112iey"
+path="res://.godot/imported/primeirospassos0.png-14590c1a6be849698a3d1615300f7c0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fading.png"
-dest_files=["res://.godot/imported/fading.png-ea08bdec0de33f3733951a79158ee6a4.ctex"]
+source_file="res://fundos/primeirospassos0.png"
+dest_files=["res://.godot/imported/primeirospassos0.png-14590c1a6be849698a3d1615300f7c0b.ctex"]
 
 [params]
 

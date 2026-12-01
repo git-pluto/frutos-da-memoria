@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc4m1njnidtyj"
-path="res://.godot/imported/branco.png-89f17c8fe0ecac0e345ec0a41fe3c171.ctex"
+uid="uid://dxnukcqxikqlg"
+path="res://.godot/imported/cachorrinho.png-9b765af7e41226d87413f5c22a245dd7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://branco.png"
-dest_files=["res://.godot/imported/branco.png-89f17c8fe0ecac0e345ec0a41fe3c171.ctex"]
+source_file="res://fundos/cachorrinho.png"
+dest_files=["res://.godot/imported/cachorrinho.png-9b765af7e41226d87413f5c22a245dd7.ctex"]
 
 [params]
 

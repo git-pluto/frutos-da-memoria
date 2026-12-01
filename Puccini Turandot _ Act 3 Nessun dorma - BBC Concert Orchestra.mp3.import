@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dpbnql3acr47"
+path="res://.godot/imported/Puccini Turandot _ Act 3 Nessun dorma - BBC Concert Orchestra.mp3-ed459d0069fb8e4dc3e4d70e0d460f9b.mp3str"
+
+[deps]
+
+source_file="res://Puccini Turandot _ Act 3 Nessun dorma - BBC Concert Orchestra.mp3"
+dest_files=["res://.godot/imported/Puccini Turandot _ Act 3 Nessun dorma - BBC Concert Orchestra.mp3-ed459d0069fb8e4dc3e4d70e0d460f9b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

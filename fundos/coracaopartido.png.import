@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6pv76u112iey"
-path="res://.godot/imported/primeirospassos0.png-1e3d34e980a6e8aac610982313481508.ctex"
+uid="uid://brxyef43hba4d"
+path="res://.godot/imported/coracaopartido.png-28074d21cfe7630ad8fafbb5fa254b31.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://primeirospassos0.png"
-dest_files=["res://.godot/imported/primeirospassos0.png-1e3d34e980a6e8aac610982313481508.ctex"]
+source_file="res://fundos/coracaopartido.png"
+dest_files=["res://.godot/imported/coracaopartido.png-28074d21cfe7630ad8fafbb5fa254b31.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brxyef43hba4d"
-path="res://.godot/imported/coracaopartido.png-0fe30b095f4ec0d74d2bdfb49b65784f.ctex"
+uid="uid://bp4ifvmemfxyq"
+path="res://.godot/imported/aquarela.jpg-80f75653d15142d6b90849ed18842f65.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://coracaopartido.png"
-dest_files=["res://.godot/imported/coracaopartido.png-0fe30b095f4ec0d74d2bdfb49b65784f.ctex"]
+source_file="res://fundos/aquarela.jpg"
+dest_files=["res://.godot/imported/aquarela.jpg-80f75653d15142d6b90849ed18842f65.ctex"]
 
 [params]
 

@@ -6,9 +6,9 @@ script/source = "extends Node2D
 @onready var color_rect: ColorRect = $ColorRect
 
 func _process(delta):
-	position.x -= delta*400
+	position.x -= delta*Global.SPEED/Global.width_range
 	if holding:
-		color_rect.size.x+= delta*400
+		color_rect.size.x+= delta*Global.SPEED/Global.width_range
 	elif position.x+length < -1205:
 		queue_free()
 

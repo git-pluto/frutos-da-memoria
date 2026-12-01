@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bin645cje4oxv"
+path="res://.godot/imported/Tico Tico _ Barenboim - Berliner Philharmoniker - Berliner Philharmoniker.mp3-a815beac62776efa6fefe6e2006ee8a7.mp3str"
+
+[deps]
+
+source_file="res://Tico Tico _ Barenboim - Berliner Philharmoniker - Berliner Philharmoniker.mp3"
+dest_files=["res://.godot/imported/Tico Tico _ Barenboim - Berliner Philharmoniker - Berliner Philharmoniker.mp3-a815beac62776efa6fefe6e2006ee8a7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

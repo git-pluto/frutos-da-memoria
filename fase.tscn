@@ -20,16 +20,19 @@ var press = [false,false,false,false]
 @onready var imagem_aquarela_da_silva: Sprite2D = $\"imagem de fundo\"
 @onready var particulas: Node2D = $particulas
 
-var pontuacao = 10
+var pontuacao = 0
+var pontmax = 10
 
 func _process(delta: float) -> void:
 	for i in 4:
 		if press[i] == true:
-			if notas[i] == press[i]: pontuacao += delta
-			else: pontuacao -= delta
+			if notas[i] and press[i]: pontuacao += delta*3
+			else: pontuacao -= delta*2
 		else:
-			if notas[i] == true: pontuacao -= delta
-	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/10)
+			if notas[i]: pontuacao -= delta*1.5
+			else: pontuacao += delta/8
+	if pontuacao < 0: pontuacao = 0
+	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/pontmax)
 
 #func revelar_pintura():
 	#if imagem_aquarela_da_silva:
@@ -46,7 +49,7 @@ func dopress(index,value):
 
 func updatenota(index):
 	var errado = 0
-	for i in 4: if notas[i] != press[i]: errado += 1
+	for i in 4: if (notas[i] and not press[i]) or (not notas[i] and press[i]): errado += 1
 	camera.wrongness = errado
 	for i in particulas.get_child(index).get_children():
 		i.emitting = false
@@ -99,11 +102,8 @@ var lanes = [\"a\", \"b\", \"c\", \"d\"]
 func _input(event: InputEvent) -> void:
 	for i in range(4):
 		if event.is_action_pressed(lanes[i]):
-			print(\"Apertou a faixa: \", i)
 			fase.dopress(i, true)
-
 		elif event.is_action_released(lanes[i]):
-			print(\"Soltou a faixa: \", i)
 			fase.dopress(i, false)
 "
 
@@ -114,74 +114,111 @@ const NOTE = preload(\"uid://dxpbwcw8lpnq6\")
 
 @onready var fase: Node2D = $\"../..\"
 @onready var musica: AudioStreamPlayer = $\"../../AudioStreamPlayer\"
+@onready var camera: Camera2D = $\"../../camera offset/camera\"
 
-const SPEED := 400.0
+const PRESSIONANDO = preload(\"uid://u62ga44okx78\")
+var lanes = [\"a\",\"b\",\"c\",\"d\"]
+var pressing = [null,null,null,null]
+
+var step = 0
+var lanedata = [
+	\"0\",
+	\"0\",
+	\"0\",
+	\"0\"
+	]
+var timedata = \\
+	[]
+var instant_spawning = true
+var default_time = 60
+
 const X_SPAWN := 960.0
-const X_HIT := 0.0
-const TRAVEL := (X_SPAWN - X_HIT) / SPEED
-
-const BPM := 145.145
-const BATIDA := 60.0 / BPM
-const INICIO := 0.120
-
-var chart = []
-
-var proxima := 0
-var ativas := []
-var estado := [false, false, false, false]
 
 func _ready() -> void:
-	var duracao := musica.stream.get_length()
-	var batida_atual := 8
-	var numero_nota := 0
+	gerar(Global.atualfase)
 
-	while INICIO + BATIDA * batida_atual + 0.2 <= duracao:
-		chart.append({
-			\"t\": INICIO + BATIDA * batida_atual,
-			\"dur\": 0.2,
-			\"lane\": numero_nota % 4
-		})
+@onready var imagem_de_fundo: Sprite2D = $\"../../imagem de fundo\"
 
-		batida_atual += 1
-		numero_nota += 1
-
-	musica.play()
-
-func song_time() -> float:
-	return musica.get_playback_position() \\
-		+ AudioServer.get_time_since_last_mix() \\
-		- AudioServer.get_output_latency()
-
-func _process(_delta: float) -> void:
-	var t := song_time()
-	while proxima < chart.size() and t >= chart[proxima][\"t\"] - TRAVEL:
-		var c = chart[proxima]
-		spawn_note(c)
-		ativas.append(c)
-		proxima += 1
-
-	var novo = [false, false, false, false]
-	for c in ativas:
-		if t >= c[\"t\"] and t <= c[\"t\"] + c[\"dur\"]:
-			novo[c[\"lane\"]] = true
+func gerar(qual_fase):
+	
+	imagem_de_fundo.texture = load(Global.musicdata[qual_fase][\"imagem\"])
+	musica.stream = load(Global.musicdata[qual_fase][\"musica\"])
+	musica.play(Global.musicdata[qual_fase][\"inicio\"]+(Global.musicdata[qual_fase][\"avanco debug\"]*0.01))
+	timedata = Global.musicdata[qual_fase][\"tempos\"]
+	fase.pontmax = Global.musicdata[qual_fase][\"max\"]
+	
+	var spawning_offset = 0
+	
 	for i in 4:
-		if novo[i] != estado[i]:
-			estado[i] = novo[i]
-			fase.passnota(i, novo[i])
+		lanedata[i] = Array(Global.musicdata[qual_fase][\"notas\"][i].split(\"\"))
+		while lanedata[i].has(\"/\"): lanedata[i].erase(\"/\")
+		for f in len(lanedata[i]):
+			lanedata[i][f] = int(lanedata[i][f])
+	
+	await get_tree().create_timer(0.3).timeout
+	
+	var longestlane = 0
+	for i in 4:
+		if len(lanedata[i]) > longestlane: longestlane = len(lanedata[i])
+	
+	while true:
+		for i in 4:
+			var time = parsedata(lanedata[i])
+			if time != 0: spawn_note(time,i,spawning_offset)
+		
+		if instant_spawning:
+			spawning_offset += (parsetime(1)*(1.0/Global.SPEED)*100)/Global.width_range
+		else:
+			await get_tree().create_timer(parsetime(1)*(1.0/Global.SPEED)).timeout # this is somehow wrong
+		step+=1
+		if step > longestlane: break
+	if instant_spawning:
+		for i in get_children():
+			i.position.x += -960+(960.0-Global.musicdata[qual_fase][\"avancar notas\"]\\
+			-Global.musicdata[qual_fase][\"avanco debug\"])/Global.width_range
+	print(\"todas as notas criadas\")
+	
+	await get_tree().create_timer(Global.musicdata[qual_fase][\"final\"]-(Global.musicdata[qual_fase][\"avanco debug\"]*0.01)).timeout
+	print(\"musica encerrada\")
+	print(fase.pontuacao)
+	create_tween().tween_property(musica,\"volume_linear\",0,5)
 
-func spawn_note(c) -> void:
+func parsedata(arr:Array):
+	if step >= len(arr): return 0 # caso a musica ja tenha acabado
+	if (step == 0 and arr[0] == 1) or (step > 0 and arr[step] and not arr[step-1]): # caso seja o inicio de uma nota
+		var le = 1
+		while step+le < len(arr) and arr[step+le]: le+=1
+		return parsetime(le)
+	return 0
+
+func parsetime(n): # retorna o tempo de agora (1) somado com os proximos N tempos
+	var sum = 0
+	for i in n:
+		if len(timedata)>step+i and timedata[step+i]: sum+=timedata[step+i]
+		else: sum+=default_time
+	return sum
+
+func spawn_note(le,la,spoffset = 0) -> void:
 	var note = NOTE.instantiate()
 	note.impressora = self
-	note.t_inicio = c[\"t\"]
 	add_child(note)
-	note.set_length(c[\"dur\"] * SPEED)
-	note.tecla = c[\"lane\"]
-	note.position = Vector2(X_SPAWN, 30 * c[\"lane\"])
-	
-	
+	note.set_length(le)
+	note.tecla = la
+	note.position = Vector2(X_SPAWN+spoffset, 30*la)
+
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(\"ui_accept\") and not event.is_echo():
-		print(\"Batida: \", snappedf(song_time(), 0.01))
+	for i in 4: 
+		if event.is_action_pressed(lanes[i]):
+			var a = PRESSIONANDO.instantiate()
+			add_child(a)
+			a.position.y = 30*i
+			pressing[i] = a
+			fase.dopress(i,true)
+			camera.zoom += Vector2(0.1,0.1)*0.02
+		elif event.is_action_released(lanes[i]):
+			pressing[i].release()
+			fase.dopress(i,false)
+			camera.zoom -= Vector2(0.1,0.1)*0.02
 "
 
 [sub_resource type="Curve" id="Curve_v5c45"]
@@ -226,7 +263,7 @@ func _process(_delta: float) -> void:
 script = SubResource("GDScript_udkue")
 
 [node name="imagem de fundo" type="Sprite2D" parent="." unique_id=1100499453]
-z_index = -1
+z_index = -2
 material = SubResource("ShaderMaterial_ihpo2")
 position = Vector2(606, 324.00003)
 scale = Vector2(0.28050172, 0.2620968)

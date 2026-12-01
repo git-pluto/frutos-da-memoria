@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bcvojailafxm0"]
 
 [ext_resource type="Shader" uid="uid://b8h1s06jk3cli" path="res://shader.gdshader" id="1_ihpo2"]
-[ext_resource type="Texture2D" uid="uid://8jny1tt3353j" path="res://square.png" id="1_qcukj"]
-[ext_resource type="Texture2D" uid="uid://cc4m1njnidtyj" path="res://branco.png" id="2_udkue"]
-[ext_resource type="Texture2D" uid="uid://c6pv76u112iey" path="res://primeirospassos0.png" id="3_qcukj"]
+[ext_resource type="Texture2D" uid="uid://8jny1tt3353j" path="res://fundos/square.png" id="1_qcukj"]
+[ext_resource type="Texture2D" uid="uid://cc4m1njnidtyj" path="res://fundos/branco.png" id="2_udkue"]
+[ext_resource type="Texture2D" uid="uid://c6pv76u112iey" path="res://fundos/primeirospassos0.png" id="3_qcukj"]
 [ext_resource type="Texture2D" uid="uid://bhva4q4nobouh" path="res://listrado.png" id="5_v5c45"]
-[ext_resource type="Texture2D" uid="uid://b47i2cn47beak" path="res://fading.png" id="6_vyao0"]
+[ext_resource type="Texture2D" uid="uid://b47i2cn47beak" path="res://fundos/fading.png" id="6_vyao0"]
 [ext_resource type="AudioStream" uid="uid://b1vmvo1rsmate" path="res://YTSave.to_YouTube_Media_7MqRr_MS6Dc_Carmen-Miranda-Mamãe-eu-quero-HD_009_vbr.mp3" id="7_mtfop"]
 
 [sub_resource type="GDScript" id="GDScript_udkue"]
@@ -83,13 +83,21 @@ shader_parameter/escala_das_manchas = 2.0000000475
 [sub_resource type="GDScript" id="GDScript_mtfop"]
 script/source = "extends Sprite2D
 
+@onready var fade_in: Sprite2D = $\"fade in\"
+const MENU = preload(\"res://menu.tscn\")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	create_tween().tween_property(fade_in,\"modulate\",Color.TRANSPARENT,0.5)
 	var a := create_tween().set_loops().set_trans(Tween.TRANS_CIRC)
 	a.tween_interval(Global.rythm/2.0)
 	a.tween_property(self,\"skew\",0.01,Global.rythm).set_ease(Tween.EASE_OUT)
 	a.tween_property(self,\"skew\",-0.01,Global.rythm).set_ease(Tween.EASE_OUT)
+
+func sumir():
+	var a = create_tween().tween_property(fade_in,\"modulate\",Color.WHITE,7)
+	await a.finished
+	get_tree().change_scene_to_packed(MENU)
 "
 
 [sub_resource type="GDScript" id="GDScript_7s7oq"]
@@ -181,6 +189,7 @@ func gerar(qual_fase):
 	await get_tree().create_timer(Global.musicdata[qual_fase][\"final\"]-(Global.musicdata[qual_fase][\"avanco debug\"]*0.01)).timeout
 	print(\"musica encerrada\")
 	print(fase.pontuacao)
+	imagem_de_fundo.sumir()
 	create_tween().tween_property(musica,\"volume_linear\",0,5)
 
 func parsedata(arr:Array):
@@ -269,6 +278,12 @@ position = Vector2(606, 324.00003)
 scale = Vector2(0.28050172, 0.2620968)
 texture = ExtResource("3_qcukj")
 script = SubResource("GDScript_mtfop")
+
+[node name="fade in" type="Sprite2D" parent="imagem de fundo" unique_id=1817119541]
+z_index = 5
+position = Vector2(-103.38623, 7.630615)
+scale = Vector2(132.1293, 81.55383)
+texture = ExtResource("1_qcukj")
 
 [node name="root" type="Node2D" parent="." unique_id=207692148]
 position = Vector2(200, 500)

@@ -1,8 +1,7 @@
 extends Control
 signal selecionada
 
-const FASE = preload("res://fase.tscn")
-
+@onready var sprite: Sprite2D = $ColorRect/sprite
 @export var chave = ""
 @export var inclinacao_graus := 0.0
 
@@ -17,6 +16,7 @@ func _ready() -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	mouse_entered.connect(_hover.bind(true))
 	mouse_exited.connect(_hover.bind(false))
+	sprite.texture = load(Global.musicdata[chave]["imagem"])
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lclick") and ishover:
@@ -24,7 +24,8 @@ func _input(event: InputEvent) -> void:
 
 func _abrir() -> void:
 	selecionada.emit()
-	get_tree().change_scene_to_packed(FASE)
+	Global.atualfase = chave
+	get_node("../..").jogar()
 
 var ishover = false
 

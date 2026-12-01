@@ -43,6 +43,14 @@ func _on_btn_menu_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://menu_inicial.tscn\")
 "
 
+[sub_resource type="GDScript" id="GDScript_jd2x8"]
+script/source = "extends Button
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	modulate.a = lerp(0,1,(300-get_local_mouse_position().length())/300)
+"
+
 [sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
 font_size = 36
 
@@ -51,12 +59,14 @@ process_mode = 3
 script = SubResource("GDScript_7ms4c")
 
 [node name="BtnEngrenagem" type="Button" parent="." unique_id=53962557]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(50, 50)
 offset_left = 6.0
 offset_top = 7.0
 offset_right = 56.0
 offset_bottom = 57.0
 text = "⚙"
+script = SubResource("GDScript_jd2x8")
 
 [node name="PainelPausa" type="ColorRect" parent="." unique_id=589914041]
 visible = false

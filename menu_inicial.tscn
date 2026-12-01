@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://b10wx10duxvie" path="res://opcoes.tscn" id="1_u4fxu"]
 [ext_resource type="PackedScene" uid="uid://d1r70s8e1yfij" path="res://creditos.tscn" id="2_3exob"]
+[ext_resource type="Script" uid="uid://ccar5iywysif0" path="res://randomshift.gd" id="2_ktf6r"]
+[ext_resource type="Texture2D" uid="uid://dkbvnafj5onnc" path="res://fundos/menina.png" id="3_0tvy4"]
+[ext_resource type="Texture2D" uid="uid://gkpfjsqxcbqk" path="res://fundos/maca.png" id="4_ttr8g"]
+[ext_resource type="Texture2D" uid="uid://8jny1tt3353j" path="res://fundos/square.png" id="5_ttr8g"]
+[ext_resource type="Texture2D" uid="uid://dxnukcqxikqlg" path="res://fundos/cachorrinho.png" id="7_55v0k"]
 
 [sub_resource type="GDScript" id="GDScript_3k6gv"]
 resource_name = "menu_inicial.gd"
@@ -9,13 +14,20 @@ script/source = "extends Control
 
 @onready var tela_opcoes = $Opcoes
 @onready var tela_creditos = $Creditos
+const MENU = preload(\"uid://dykc3wmgathi0\")
+@onready var fade_in: Sprite2D = $\"fade in\"
 
 func _ready() -> void:
 	Engine.time_scale = 1.0
 	tela_opcoes.visible = false
+	BackgroundMusic.fade_in()
+	create_tween().tween_property(fade_in,\"modulate\",Color.TRANSPARENT,3)
 
 func _on_btn_jogar_pressed() -> void:
-	get_tree().change_scene_to_file(\"res://fase.tscn\")
+	var a = create_tween()
+	a.tween_property(fade_in,\"modulate\",Color.WHITE,0.5)
+	await a.finished
+	get_tree().change_scene_to_packed(MENU)
 
 func _on_btn_opcoes_pressed() -> void:
 	tela_opcoes.visible = true
@@ -28,17 +40,213 @@ func _on_btn_creditos_pressed() -> void:
 	tela_creditos.visible = true
 "
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttr8g"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7do68"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25077403, 0.48845088, 0.5961739, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktf6r"]
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="Theme" id="Theme_pme7s"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0.8953186, 0.7894315, 0.7697335, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_ttr8g")
+Button/styles/normal = SubResource("StyleBoxFlat_7do68")
+Button/styles/pressed = SubResource("StyleBoxFlat_ktf6r")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55v0k"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pme7s"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tnvki"]
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="Theme" id="Theme_d7jsh"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0.8953186, 0.7894315, 0.7697335, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_55v0k")
+Button/styles/normal = SubResource("StyleBoxFlat_pme7s")
+Button/styles/pressed = SubResource("StyleBoxFlat_tnvki")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mehpy"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1v8tx"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38bte"]
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="Theme" id="Theme_5x22u"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0.8953186, 0.7894315, 0.7697335, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_mehpy")
+Button/styles/normal = SubResource("StyleBoxFlat_1v8tx")
+Button/styles/pressed = SubResource("StyleBoxFlat_38bte")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33058"]
+bg_color = Color(0.9999998, 0.93458533, 0.9323721, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omm3f"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.755372, 0.24876821, 0.34302598, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lah4e"]
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="Theme" id="Theme_eqhbt"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0.9, 0.43334997, 0.35099998, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_33058")
+Button/styles/normal = SubResource("StyleBoxFlat_omm3f")
+Button/styles/pressed = SubResource("StyleBoxFlat_lah4e")
+
 [sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
+paragraph_spacing = -24.39
 font_size = 48
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d7jsh"]
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.22)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5x22u"]
+bg_color = Color(0.94, 0.94, 0.94, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_55v0k"]
+script/source = "extends Node2D
+
+var textures = [load(\"res://fundos/cachorrinho.png\"),load(\"res://fundos/noite amigas.png\"),
+load(\"res://fundos/primeirospassos0.png\"),load(\"res://fundos/coracaopartido.png\")]
+
+func _ready() -> void:
+	while true:
+		get_child(randi_range(0,2)).texture = textures.pick_random()
+		await get_tree().create_timer(randi_range(3,5)).timeout
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	for i in get_children():
+		i.position.x += delta*1000
+		if i.position.x >= 5858: i.position.x = -3229
+"
 
 [node name="MenuInicial" type="Control" unique_id=1765001824]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -2.0
-offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_3k6gv")
@@ -51,10 +259,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -219.5
-offset_top = -43.5
-offset_right = 219.5
-offset_bottom = 43.5
+offset_left = -45.5
+offset_top = 17.0
+offset_right = 254.5
+offset_bottom = 229.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
@@ -63,44 +271,151 @@ theme_override_constants/separation = 12
 custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
+theme = SubResource("Theme_pme7s")
 text = "JOGAR"
 
 [node name="BtnOpcoes" type="Button" parent="VBoxContainer" unique_id=1661892384]
 custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
+theme = SubResource("Theme_d7jsh")
 text = "OPÇÕES"
 
 [node name="BtnCreditos" type="Button" parent="VBoxContainer" unique_id=66755504]
 custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
+theme = SubResource("Theme_5x22u")
 text = "CRÉDITOS"
 
 [node name="BtnSair" type="Button" parent="VBoxContainer" unique_id=1215036621]
 custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
+theme = SubResource("Theme_eqhbt")
 text = "SAIR"
 
 [node name="titulo" type="Label" parent="." unique_id=1521695078]
 layout_mode = 0
-offset_left = 356.5
-offset_right = 795.5
-offset_bottom = 137.0
-grow_horizontal = 2
-text = "Frutos da Memória
-"
+offset_left = 523.0
+offset_top = 203.0
+offset_right = 741.0
+offset_bottom = 316.0
+text = "Frutos da
+Memória"
 label_settings = SubResource("LabelSettings_7ms4c")
 horizontal_alignment = 1
 
+[node name="Menina" type="Sprite2D" parent="." unique_id=1208198576]
+position = Vector2(311, 489.99997)
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("3_0tvy4")
+offset = Vector2(-19.512207, -229.26807)
+script = ExtResource("2_ktf6r")
+
+[node name="Maca" type="Sprite2D" parent="." unique_id=1740337147]
+position = Vector2(312, 351)
+scale = Vector2(0.215, 0.215)
+texture = ExtResource("4_ttr8g")
+offset = Vector2(-9.302124, 455.81372)
+script = ExtResource("2_ktf6r")
+
 [node name="Opcoes" parent="." unique_id=1603848645 instance=ExtResource("1_u4fxu")]
 visible = false
+z_index = 2
 layout_mode = 1
 
 [node name="Creditos" parent="." unique_id=2147283248 instance=ExtResource("2_3exob")]
 visible = false
+z_index = 2
 layout_mode = 1
+
+[node name="fade in" type="Sprite2D" parent="." unique_id=1033960755]
+z_index = 5
+position = Vector2(576.4999, 323.00003)
+scale = Vector2(36.71875, 21.249998)
+texture = ExtResource("5_ttr8g")
+
+[node name="Polaroid" type="Control" parent="." unique_id=95532062]
+custom_minimum_size = Vector2(220, 260)
+anchors_preset = 0
+offset_left = 179.0
+offset_top = 216.0
+offset_right = 399.0
+offset_bottom = 476.0
+scale = Vector2(1.22, 1.22)
+
+[node name="Moldura" type="Panel" parent="Polaroid" unique_id=1762810666]
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d7jsh")
+
+[node name="Foto" type="Panel" parent="Polaroid" unique_id=1374450490]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 206.0
+offset_bottom = 206.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5x22u")
+
+[node name="Titulo" type="Label" parent="Polaroid" unique_id=1480382428]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 214.0
+offset_right = 206.0
+offset_bottom = 246.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=329780173]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 59.0
+offset_right = 1163.0
+offset_bottom = 139.0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=1777728965]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 8.0
+offset_right = 1163.0
+offset_bottom = 11.0
+color = Color(0.9384497, 0.9384497, 0.9384497, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="ColorRect" unique_id=875286935]
+layout_mode = 0
+offset_left = -13.0
+offset_right = 1163.0
+offset_bottom = 2.0
+color = Color(0.50928545, 0.50928646, 0.5092861, 1)
+
+[node name="reel de fotos" type="Node2D" parent="." unique_id=1248358938]
+position = Vector2(284, -63)
+scale = Vector2(0.22359097, 0.21757528)
+script = SubResource("GDScript_55v0k")
+
+[node name="foto 1" type="Sprite2D" parent="reel de fotos" unique_id=549763265]
+z_index = -2
+position = Vector2(-1797.9248, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("7_55v0k")
+
+[node name="foto 2" type="Sprite2D" parent="reel de fotos" unique_id=302429435]
+z_index = -2
+position = Vector2(2030.4941, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("7_55v0k")
+
+[node name="foto 3" type="Sprite2D" parent="reel de fotos" unique_id=1933573839]
+z_index = -2
+position = Vector2(5858.918, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("7_55v0k")
 
 [connection signal="pressed" from="VBoxContainer/BtnJogar" to="." method="_on_btn_jogar_pressed"]
 [connection signal="pressed" from="VBoxContainer/BtnOpcoes" to="." method="_on_btn_opcoes_pressed"]

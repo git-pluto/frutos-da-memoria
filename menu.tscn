@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://xbqf81ow8pl7" path="res://polaroid.tscn" id="1_polaroid"]
 [ext_resource type="Texture2D" uid="uid://8jny1tt3353j" path="res://fundos/square.png" id="2_ouk20"]
+[ext_resource type="PackedScene" uid="uid://d1dvjvpqbxr8n" path="res://menu_pausa.tscn" id="3_mae5d"]
 
 [sub_resource type="GDScript" id="GDScript_mae5d"]
 script/source = "extends Control
@@ -88,3 +89,5 @@ z_index = 5
 position = Vector2(572, 319.00003)
 scale = Vector2(37.4375, 22.125002)
 texture = ExtResource("2_ouk20")
+
+[node name="MenuPausa" parent="." unique_id=167867501 instance=ExtResource("3_mae5d")]

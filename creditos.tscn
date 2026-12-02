@@ -71,17 +71,56 @@ horizontal_alignment = 1
 
 [node name="nomesERoles" type="Label" parent="VBoxContainer" unique_id=67540829]
 layout_mode = 2
-text = "Desenvolvimento e Programação
-Ana Virginia Braga Feitos
-Pedro Henrique Barboza de Oliveira
-Natan Adams Nunes de Oliveira 
+text = "FRUTOS DA MEMÓRIA
 
-Arte e Shaders
-Ana Virginia Braga Feitos
+
+— DESENVOLVIMENTO E PROGRAMAÇÃO —
+Ana Virgínia Braga Feitosa
+Pedro Henrique Barboza de Oliveira
+Natan Adams Nunes de Oliveira
+
+
+— GAME DESIGN E MAPEAMENTO DE RITMO —
+Ana Virgínia Braga Feitosa
+Pedro Henrique Barboza de Oliveira
+Natan Adams Nunes de Oliveira
+
+
+— ARTE, INTERFACE E SHADERS —
+Ana Virgínia Braga Feitosa
 Pedro Henrique Barboza de Oliveira
 
-Música e Áudio
-ESQUECI O NOME DOS VELHOS DPS BOTA"
+
+— TRILHA SONORA —
+
+\"Tico-Tico no Fubá\"
+Zequinha de Abreu
+
+\"Pas de Deux (O Quebra-Nozes)\"
+Pyotr Ilyich Tchaikovsky
+
+\"Swan Lake (O Lago dos Cisnes)\"
+Pyotr Ilyich Tchaikovsky
+
+\"Nessun Dorma (Turandot)\"
+Giacomo Puccini
+
+\"Mamãe Eu Quero\"
+Vicente Paiva & Jararaca
+(Interpretação: Carmen Miranda)
+
+
+— TECNOLOGIA —
+Desenvolvido com Godot Engine
+
+
+— AGRADECIMENTOS ESPECIAIS —
+Filhotinhos da Kaira, Black e Funny
+
+
+OBRIGADO POR JOGAR!
+
+2026 • Frutos da Memória"
 horizontal_alignment = 1
 
 [node name="BtnVoltar" type="Button" parent="." unique_id=1966653547]

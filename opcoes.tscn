@@ -7,54 +7,50 @@ script/source = "extends Control
 @onready var slider_audio = find_child(\"SliderAudio\")
 @onready var slider_musica = find_child(\"SliderMusica\")
 @onready var opcao_velocidade = find_child(\"OpcaoVelocidade\")
-
-var volume_audio_salvo : float = 1.0
-var volume_musica_salvo : float = 1.0
-var indice_velocidade_salvo : int = 0
-var velocidade_base : float = 0.0
-
+@onready var dimensaoslider: HSlider = $VBoxContainer/Dimensaoslider
 
 func _ready() -> void:
-	velocidade_base = Global.SPEED
 	atualizar_interface()
 
 func atualizar_interface() -> void:
-	if slider_audio:
-		slider_audio.value = volume_audio_salvo
-	if slider_musica:
-		slider_musica.value = volume_musica_salvo
-	if opcao_velocidade:
-		opcao_velocidade.selected = indice_velocidade_salvo
+	slider_audio.value = Global.volume_menus
+	slider_musica.value = Global.volume_musica
+	opcao_velocidade.selected = Global.velocidade
+	dimensaoslider.value = remap(Global.width_range,2,0.1,0,1)
+	# slider de amplitude ajustar
 
 func aplicar_configuracoes() -> void:
 	# aplica o volume geral (Master)
+	
 	var bus_master = AudioServer.get_bus_index(\"Master\")
-	AudioServer.set_bus_volume_db(bus_master, linear_to_db(volume_audio_salvo))
+	AudioServer.set_bus_volume_db(bus_master, linear_to_db(Global.volume_menus))
 	
 	# aplica o volume da música (Musica)
 	var bus_musica = AudioServer.get_bus_index(\"Musica\")
 	if bus_musica != -1:
-		AudioServer.set_bus_volume_db(bus_musica, linear_to_db(volume_musica_salvo))
+		AudioServer.set_bus_volume_db(bus_musica, linear_to_db(Global.volume_musica))
 	
+	Global.width_range = remap(dimensaoslider.value,0,1,2,0.1)
 	# aplica a velocidade (0 = 1x, 1 = 1.5x, 2 = 2x)
 	var multiplicador = 1.0
-	if indice_velocidade_salvo == 1:
+	if Global.velocidade == 1:
 		multiplicador = 1.5
-	elif indice_velocidade_salvo == 2:
+	elif Global.velocidade == 2:
 		multiplicador = 2.0
 		
-	#Global.SPEED = velocidade_base * multiplicador
 	Global.velocidade_musica = multiplicador
 
 func _on_btn_salvar_pressed() -> void:
 	if slider_audio:
-		volume_audio_salvo = slider_audio.value
+		Global.volume_menus = slider_audio.value
 	if slider_musica:
-		volume_musica_salvo = slider_musica.value
+		Global.volume_musica = slider_musica.value
 	if opcao_velocidade:
-		indice_velocidade_salvo = opcao_velocidade.selected
+		Global.velocidade = opcao_velocidade.selected
 		
 	aplicar_configuracoes()
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 	visible = false
 
 func _on_btn_cancelar_pressed() -> void:
@@ -106,7 +102,7 @@ horizontal_alignment = 1
 
 [node name="volumeAudio" type="Label" parent="VBoxContainer" unique_id=309558243]
 layout_mode = 2
-text = "Volume do Áudio"
+text = "Volume dos Menus"
 horizontal_alignment = 1
 
 [node name="SliderAudio" type="HSlider" parent="VBoxContainer" unique_id=1441173061]
@@ -127,6 +123,17 @@ step = 0.05
 value = 1.0
 
 [node name="velocidadeMusica" type="Label" parent="VBoxContainer" unique_id=1343463397]
+layout_mode = 2
+text = "Dimensão das Notas"
+horizontal_alignment = 1
+
+[node name="Dimensaoslider" type="HSlider" parent="VBoxContainer" unique_id=589161997]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="velocidadeMusica2" type="Label" parent="VBoxContainer" unique_id=1951891853]
 layout_mode = 2
 text = "Velocidade da Música"
 horizontal_alignment = 1

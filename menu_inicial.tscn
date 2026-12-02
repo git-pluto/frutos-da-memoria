@@ -301,8 +301,7 @@ offset_left = 523.0
 offset_top = 203.0
 offset_right = 741.0
 offset_bottom = 316.0
-text = "Frutos da
-Memória"
+text = "Frutos da Memória"
 label_settings = SubResource("LabelSettings_7ms4c")
 horizontal_alignment = 1
 

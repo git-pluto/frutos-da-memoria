@@ -33,3 +33,4 @@ script = SubResource("GDScript_4m5bw")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1280576542]
 stream = ExtResource("1_4m5bw")
 volume_db = -50.0
+bus = &"Musica"

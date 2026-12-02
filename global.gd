@@ -5,6 +5,10 @@ var width_range = 0.7
 var rythm = 1
 var atualfase = "festa"
 
+var volume_menus = 1
+var volume_musica = 1
+var velocidade = 0
+
 var velocidade_musica : float = 1.0
 
 var musicdata = {

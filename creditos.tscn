@@ -28,6 +28,38 @@ func _on_btn_voltar_pressed() -> void:
 [sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
 font_size = 36
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l88cm"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilafw"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7flbs"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
 [node name="Creditos" type="Control" unique_id=2147283248]
 layout_mode = 3
 anchors_preset = 15
@@ -136,6 +168,13 @@ offset_right = 225.0
 offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_colors/font_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_l88cm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ilafw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7flbs")
 text = "RETORNAR A TELA INICIAL"
 
 [connection signal="pressed" from="BtnVoltar" to="." method="_on_btn_voltar_pressed"]

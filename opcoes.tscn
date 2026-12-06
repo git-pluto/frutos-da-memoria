@@ -61,6 +61,113 @@ func _on_btn_cancelar_pressed() -> void:
 [sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
 font_size = 36
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sswwn"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxm2q"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gqiht"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0m46"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crurm"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kd01o"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3k6gv"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25077403, 0.48845088, 0.5961739, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pqawy"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpd3g"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25077403, 0.48845088, 0.5961739, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yca33"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
 [node name="Opcoes" type="Control" unique_id=1603848645]
 layout_mode = 3
 anchors_preset = 15
@@ -107,6 +214,8 @@ horizontal_alignment = 1
 
 [node name="SliderAudio" type="HSlider" parent="VBoxContainer" unique_id=1441173061]
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_sswwn")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_qxm2q")
 max_value = 1.0
 step = 0.05
 value = 1.0
@@ -118,6 +227,8 @@ horizontal_alignment = 1
 
 [node name="SliderMusica" type="HSlider" parent="VBoxContainer" unique_id=1151303140]
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_sswwn")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_gqiht")
 max_value = 1.0
 step = 0.05
 value = 1.0
@@ -129,6 +240,8 @@ horizontal_alignment = 1
 
 [node name="Dimensaoslider" type="HSlider" parent="VBoxContainer" unique_id=589161997]
 layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_sswwn")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_b0m46")
 max_value = 1.0
 step = 0.05
 value = 0.5
@@ -140,6 +253,13 @@ horizontal_alignment = 1
 
 [node name="OpcaoVelocidade" type="OptionButton" parent="VBoxContainer" unique_id=328280796]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_colors/font_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_crurm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kd01o")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sswwn")
 selected = 0
 item_count = 3
 popup/item_0/text = "Velocidade 1x"
@@ -155,10 +275,18 @@ alignment = 1
 
 [node name="BtnCancelar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=901804525]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3k6gv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pqawy")
 text = "Cancelar"
 
 [node name="BtnSalvar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2042752237]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_hpd3g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yca33")
 text = "Salvar"
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnCancelar" to="." method="_on_btn_cancelar_pressed"]

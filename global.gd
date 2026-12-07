@@ -11,6 +11,38 @@ var velocidade = 0
 
 var velocidade_musica : float = 1.0
 
+const ORDEM_FASES = ["mamae eu quero", "eterno amigo", "coracao partido", "festa"]
+
+var fases_liberadas : int = 1
+
+const ARQUIVO_SAVE = "user://progresso.cfg"
+
+func _ready() -> void:
+	carregar_progresso()
+
+func carregar_progresso() -> void:
+	var cfg = ConfigFile.new()
+	if cfg.load(ARQUIVO_SAVE) != OK: return
+	fases_liberadas = clampi(int(cfg.get_value("progresso", "fases_liberadas", 1)), 1, ORDEM_FASES.size())
+
+func salvar_progresso() -> void:
+	var cfg = ConfigFile.new()
+	cfg.set_value("progresso", "fases_liberadas", fases_liberadas)
+	var erro = cfg.save(ARQUIVO_SAVE)
+	if erro != OK: push_warning("Nao foi possivel salvar o progresso: %s" % erro)
+
+func fase_liberada(chave: String) -> bool:
+	var i = ORDEM_FASES.find(chave)
+	return i != -1 and i < fases_liberadas
+
+func concluir_fase(chave: String) -> void:
+	var i = ORDEM_FASES.find(chave)
+	if i == -1: return
+	var novo = maxi(fases_liberadas, mini(i + 2, ORDEM_FASES.size()))
+	if novo != fases_liberadas:
+		fases_liberadas = novo
+		salvar_progresso()
+
 var musicdata = {
 	"coracao partido" = {
 		"musica": "res://Tchaikovsky - Swan Lake (Swan Theme) - pianushko.mp3",

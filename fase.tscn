@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c6pv76u112iey" path="res://fundos/primeirospassos0.png" id="3_qcukj"]
 [ext_resource type="Texture2D" uid="uid://bhva4q4nobouh" path="res://listrado.png" id="5_v5c45"]
 [ext_resource type="Texture2D" uid="uid://b47i2cn47beak" path="res://fundos/fading.png" id="6_vyao0"]
+[ext_resource type="Texture2D" uid="uid://cnb376ee7frxk" path="res://fundos/bordas.png" id="6_xuucj"]
 [ext_resource type="AudioStream" uid="uid://b1vmvo1rsmate" path="res://YTSave.to_YouTube_Media_7MqRr_MS6Dc_Carmen-Miranda-Mamãe-eu-quero-HD_009_vbr.mp3" id="7_mtfop"]
 
 [sub_resource type="GDScript" id="GDScript_udkue"]
@@ -33,12 +34,9 @@ func _process(delta: float) -> void:
 			if notas[i]: pontuacao -= delta*1.5
 			else: pontuacao += delta/8
 	if pontuacao < 0: pontuacao = 0
-	imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", pontuacao/pontmax)
-
-#func revelar_pintura():
-	#if imagem_aquarela_da_silva:
-		#progresso_da_silva = min(progresso_da_silva+ incremento_da_silva, 1.0)
-		#imagem_aquarela_da_silva.material.set_shader_parameter(\"quantidade_revelada\", progresso_da_silva)
+	imagem_aquarela_da_silva.valor(pontuacao/pontmax)
+	#if Input.is_action_pressed(\"plus\"): pontuacao += delta*100
+	#if Input.is_action_pressed(\"minus\"): pontuacao -= delta*100
 
 func passnota(index,value):
 	notas[index]=value
@@ -84,21 +82,48 @@ shader_parameter/escala_das_manchas = 2.0000000475
 [sub_resource type="GDScript" id="GDScript_mtfop"]
 script/source = "extends Sprite2D
 
+const BRANCO = preload(\"res://fundos/branco.png\")
+
 @onready var fade_in: Sprite2D = $\"fade in\"
 const MENU = preload(\"res://menu.tscn\")
+var imagens = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	create_tween().tween_property(fade_in,\"modulate\",Color.TRANSPARENT,0.5)
-	var a := create_tween().set_loops().set_trans(Tween.TRANS_CIRC)
-	a.tween_interval(Global.rythm/2.0)
-	a.tween_property(self,\"skew\",0.01,Global.rythm).set_ease(Tween.EASE_OUT)
-	a.tween_property(self,\"skew\",-0.01,Global.rythm).set_ease(Tween.EASE_OUT)
+	#var a := create_tween().set_loops().set_trans(Tween.TRANS_CIRC)
+	#a.tween_interval(Global.rythm/2.0)
+	#a.tween_property(self,\"skew\",0.01,Global.rythm).set_ease(Tween.EASE_OUT)
+	#a.tween_property(self,\"skew\",-0.01,Global.rythm).set_ease(Tween.EASE_OUT)
 
 func sumir():
 	var a = create_tween().tween_property(fade_in,\"modulate\",Color.WHITE,7)
 	await a.finished
 	get_tree().change_scene_to_packed(MENU)
+
+func botarimagens(arr):
+	imagens = []
+	imagens.append(BRANCO)
+	for i in arr:
+		imagens.append(load(i))
+	texture = imagens[0]
+
+func valor(x): # [0-1,1-2,2-3,3-4]
+	if imagens == []: return
+	x*=5
+	x = min(x,3.99)
+	var count = 1
+	while true:
+		if x < count:
+			texture = imagens[count]
+			material.set_shader_parameter(\"textura_do_papel\", imagens[count-1])
+			break
+		count+=1
+	material.set_shader_parameter(\"quantidade_revelada\", matemas(x))
+
+func matemas(x):
+	x = x-floor(x)
+	return ((tan((x+0.66)*2.7)*0.1 + 0.5)+x)/2.0
 "
 
 [sub_resource type="GDScript" id="GDScript_7s7oq"]
@@ -150,7 +175,7 @@ func _ready() -> void:
 
 func gerar(qual_fase):
 	
-	imagem_de_fundo.texture = load(Global.musicdata[qual_fase][\"imagem\"])
+	imagem_de_fundo.botarimagens(Global.musicdata[qual_fase][\"imagem\"])
 	musica.stream = load(Global.musicdata[qual_fase][\"musica\"])
 	musica.pitch_scale = Global.velocidade_musica
 	Engine.time_scale = Global.velocidade_musica
@@ -249,11 +274,10 @@ script/source = "extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	position.y -= 5
+	position.y -= 2
 	var a := create_tween().set_loops().set_trans(Tween.TRANS_CIRC)
-	a.tween_property(self,\"position:y\",5,Global.rythm/2.0).as_relative().set_ease(Tween.EASE_IN)
-	a.tween_property(self,\"position:y\",-5,Global.rythm/2.0).as_relative().set_ease(Tween.EASE_OUT)
-	
+	a.tween_property(self,\"position:y\",2,Global.rythm/2.0).as_relative().set_ease(Tween.EASE_IN)
+	a.tween_property(self,\"position:y\",-2,Global.rythm/2.0).as_relative().set_ease(Tween.EASE_OUT)
 "
 
 [sub_resource type="GDScript" id="GDScript_4eui0"]
@@ -279,24 +303,27 @@ script = SubResource("GDScript_udkue")
 [node name="imagem de fundo" type="Sprite2D" parent="." unique_id=1100499453]
 z_index = -2
 material = SubResource("ShaderMaterial_ihpo2")
-position = Vector2(606, 324.00003)
-scale = Vector2(0.28050172, 0.2620968)
+position = Vector2(574.00006, 330.5)
+scale = Vector2(0.291, 0.279)
 texture = ExtResource("3_qcukj")
 script = SubResource("GDScript_mtfop")
 
 [node name="fade in" type="Sprite2D" parent="imagem de fundo" unique_id=1817119541]
 z_index = 5
-position = Vector2(-103.38623, 7.630615)
+position = Vector2(10.695068, 22.45874)
 scale = Vector2(132.1293, 81.55383)
 texture = ExtResource("1_qcukj")
 
+[node name="bordas" type="Sprite2D" parent="imagem de fundo" unique_id=1660917126]
+texture = ExtResource("6_xuucj")
+
 [node name="root" type="Node2D" parent="." unique_id=207692148]
-position = Vector2(200, 500)
+position = Vector2(200, 508)
 script = SubResource("GDScript_7s7oq")
 
 [node name="ponteiro" type="Node2D" parent="." unique_id=1416045353]
 z_index = 2
-position = Vector2(200, 500)
+position = Vector2(200, 508)
 
 [node name="linha" type="ColorRect" parent="ponteiro" unique_id=1639688357]
 offset_top = -8.0
@@ -309,7 +336,7 @@ z_index = -2
 script = SubResource("GDScript_rxs28")
 
 [node name="particulas" type="Node2D" parent="." unique_id=1583741937]
-position = Vector2(200, 512)
+position = Vector2(200, 520)
 
 [node name="a" type="Node2D" parent="particulas" unique_id=2145313751]
 
@@ -587,7 +614,7 @@ scale_amount_curve = SubResource("Curve_v5c45")
 color_ramp = SubResource("Gradient_vyao0")
 
 [node name="Listrado2" type="Sprite2D" parent="." unique_id=2071598054]
-position = Vector2(602, 528)
+position = Vector2(602, 536)
 texture = ExtResource("5_v5c45")
 
 [node name="Listrado" type="Sprite2D" parent="Listrado2" unique_id=223433370]

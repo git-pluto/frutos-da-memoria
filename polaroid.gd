@@ -16,7 +16,8 @@ func _ready() -> void:
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	mouse_entered.connect(_hover.bind(true))
 	mouse_exited.connect(_hover.bind(false))
-	sprite.texture = load(Global.musicdata[chave]["imagem"])
+	# sprite.texture = load(Global.musicdata[chave]["imagem"])
+	push_warning("ajeitar aq")
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lclick") and ishover:

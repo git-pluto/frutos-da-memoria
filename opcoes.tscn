@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b10wx10duxvie"]
 
+[ext_resource type="Texture2D" uid="uid://buxji6pejk867" path="res://fundos/enfeites.png" id="1_hpd3g"]
+
 [sub_resource type="GDScript" id="GDScript_j3pel"]
 resource_name = "opcoes.gd"
 script/source = "extends Control
@@ -57,9 +59,6 @@ func _on_btn_cancelar_pressed() -> void:
 	atualizar_interface()
 	visible = false
 "
-
-[sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
-font_size = 36
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sswwn"]
 bg_color = Color(1, 1, 1, 1)
@@ -182,9 +181,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -753.0
+offset_right = 716.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.48962224, 0.48962224, 0.48962218, 1)
+color = Color(1, 1, 1, 0.9607843)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1756258740]
 layout_mode = 1
@@ -200,15 +201,18 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 15
+alignment = 1
 
-[node name="titulo" type="Label" parent="VBoxContainer" unique_id=150263616]
+[node name="titulo2" type="Label" parent="VBoxContainer" unique_id=309558243]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
 text = "OPÇÕES"
-label_settings = SubResource("LabelSettings_7ms4c")
 horizontal_alignment = 1
 
-[node name="volumeAudio" type="Label" parent="VBoxContainer" unique_id=309558243]
+[node name="volumeAudio2" type="Label" parent="VBoxContainer" unique_id=1256296429]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Volume dos Menus"
 horizontal_alignment = 1
 
@@ -222,6 +226,7 @@ value = 1.0
 
 [node name="volumeMusica" type="Label" parent="VBoxContainer" unique_id=2080716275]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Volume da Música"
 horizontal_alignment = 1
 
@@ -235,6 +240,7 @@ value = 1.0
 
 [node name="velocidadeMusica" type="Label" parent="VBoxContainer" unique_id=1343463397]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Dimensão das Notas"
 horizontal_alignment = 1
 
@@ -248,11 +254,13 @@ value = 0.5
 
 [node name="velocidadeMusica2" type="Label" parent="VBoxContainer" unique_id=1951891853]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Velocidade da Música"
 horizontal_alignment = 1
 
 [node name="OpcaoVelocidade" type="OptionButton" parent="VBoxContainer" unique_id=328280796]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
 theme_override_colors/font_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
 theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
@@ -288,6 +296,10 @@ theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.01120
 theme_override_styles/normal = SubResource("StyleBoxFlat_hpd3g")
 theme_override_styles/hover = SubResource("StyleBoxFlat_yca33")
 text = "Salvar"
+
+[node name="Enfeites" type="Sprite2D" parent="." unique_id=1912702744]
+position = Vector2(575, 337)
+texture = ExtResource("1_hpd3g")
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnCancelar" to="." method="_on_btn_cancelar_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/BtnSalvar" to="." method="_on_btn_salvar_pressed"]

@@ -220,17 +220,18 @@ func spawn_note(le,la,spoffset = 0) -> void:
 
 func _input(event: InputEvent) -> void:
 	for i in 4: 
-		if event.is_action_pressed(lanes[i]):
+		if event.is_action_pressed(lanes[i]) and pressing[i] == null:
 			var a = PRESSIONANDO.instantiate()
 			add_child(a)
 			a.position.y = 30*i
 			pressing[i] = a
-			fase.dopress(i,true)
-			camera.zoom += Vector2(0.1,0.1)*0.02
-		elif event.is_action_released(lanes[i]):
+			fase.dopress(i, true)
+			camera.zoom += Vector2(0.1, 0.1) * 0.02
+		elif event.is_action_released(lanes[i]) and pressing[i] != null:
 			pressing[i].release()
-			fase.dopress(i,false)
-			camera.zoom -= Vector2(0.1,0.1)*0.02
+			pressing[i] = null
+			fase.dopress(i, false)
+			camera.zoom -= Vector2(0.1, 0.1) * 0.02
 "
 
 [sub_resource type="Curve" id="Curve_v5c45"]

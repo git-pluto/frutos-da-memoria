@@ -32,6 +32,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 220.0
 offset_bottom = 260.0
+focus_mode = 2
 script = ExtResource("1_polaroid")
 
 [node name="Moldura" type="Panel" parent="." unique_id=1762810666]

@@ -13,17 +13,39 @@ script/source = "extends Control
 
 func _ready() -> void:
 	atualizar_interface()
+	visibility_changed.connect(_ao_mudar_visibilidade)
+	if is_visible_in_tree():
+		call_deferred(\"_foco_inicial\")
+
+func _ao_mudar_visibilidade() -> void:
+	if is_visible_in_tree():
+		atualizar_interface()
+		call_deferred(\"_foco_inicial\")
+
+func _foco_inicial() -> void:
+	if not is_visible_in_tree():
+		return
+	if slider_audio:
+		slider_audio.grab_focus()
+	else:
+		var botoes = find_children(\"*\", \"Button\", true, false)
+		if not botoes.is_empty():
+			botoes[0].grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed(\"ui_cancel\"):
+		get_viewport().set_input_as_handled()
+		_on_btn_cancelar_pressed()
 
 func atualizar_interface() -> void:
 	slider_audio.value = Global.volume_menus
 	slider_musica.value = Global.volume_musica
 	opcao_velocidade.selected = Global.velocidade
-	dimensaoslider.value = remap(Global.width_range,2,0.1,0,1)
+	dimensaoslider.value = remap(Global.width_range, 2, 0.1, 0, 1)
 	# slider de amplitude ajustar
 
 func aplicar_configuracoes() -> void:
 	# aplica o volume geral (Master)
-	
 	var bus_master = AudioServer.get_bus_index(\"Master\")
 	AudioServer.set_bus_volume_db(bus_master, linear_to_db(Global.volume_menus))
 	
@@ -32,7 +54,7 @@ func aplicar_configuracoes() -> void:
 	if bus_musica != -1:
 		AudioServer.set_bus_volume_db(bus_musica, linear_to_db(Global.volume_musica))
 	
-	Global.width_range = remap(dimensaoslider.value,0,1,2,0.1)
+	Global.width_range = remap(dimensaoslider.value, 0, 1, 2, 0.1)
 	# aplica a velocidade (0 = 1x, 1 = 1.5x, 2 = 2x)
 	var multiplicador = 1.0
 	if Global.velocidade == 1:
@@ -58,6 +80,20 @@ func _on_btn_salvar_pressed() -> void:
 func _on_btn_cancelar_pressed() -> void:
 	atualizar_interface()
 	visible = false
+	_devolver_foco_menu()
+
+func _devolver_foco_menu() -> void:
+	var pai = get_parent()
+	if pai:
+		var btn = pai.find_child(\"BtnOpcoes\")
+		if not btn:
+			var botoes = pai.find_children(\"*\", \"Button\", true, false)
+			for b in botoes:
+				if b.is_visible_in_tree():
+					btn = b
+					break
+		if btn:
+			btn.call_deferred(\"grab_focus\")
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sswwn"]
@@ -103,6 +139,16 @@ border_blend = true
 shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
 shadow_size = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kcmpe"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crurm"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
@@ -146,6 +192,16 @@ border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
 shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
 shadow_size = 3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vnyr"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpd3g"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
@@ -158,6 +214,16 @@ shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
 shadow_size = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yca33"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5co6x"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 1
 border_width_top = 1
@@ -181,8 +247,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -753.0
-offset_right = 716.0
+offset_left = -733.0
+offset_top = 1.0
+offset_right = 736.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.9607843)
@@ -194,10 +262,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -20.0
-offset_right = 200.0
-offset_bottom = 20.0
+offset_left = -207.0
+offset_top = -181.0
+offset_right = 193.0
+offset_bottom = 190.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 15
@@ -255,6 +323,7 @@ value = 0.5
 [node name="velocidadeMusica2" type="Label" parent="VBoxContainer" unique_id=1951891853]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_kcmpe")
 text = "Velocidade da Música"
 horizontal_alignment = 1
 
@@ -284,17 +353,21 @@ alignment = 1
 [node name="BtnCancelar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=901804525]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
 theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_3k6gv")
 theme_override_styles/hover = SubResource("StyleBoxFlat_pqawy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8vnyr")
 text = "Cancelar"
 
 [node name="BtnSalvar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=2042752237]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.0093103545, 0.0093103545, 0.0093103545, 1)
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
 theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_hpd3g")
 theme_override_styles/hover = SubResource("StyleBoxFlat_yca33")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5co6x")
 text = "Salvar"
 
 [node name="Enfeites" type="Sprite2D" parent="." unique_id=1912702744]

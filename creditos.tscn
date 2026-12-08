@@ -10,14 +10,30 @@ script/source = "extends Control
 @export var velocidade : float = 60.0
 
 func _ready() -> void:
-	visibility_changed.connect(_resetar_posicao)
+	visibility_changed.connect(_ao_mudar_visibilidade)
+	if is_visible_in_tree():
+		call_deferred(\"_foco_inicial\")
 
-func _resetar_posicao() -> void:
-	if visible and caixa_texto:
-		caixa_texto.position.y = get_viewport_rect().size.y
+func _ao_mudar_visibilidade() -> void:
+	if is_visible_in_tree():
+		if caixa_texto:
+			caixa_texto.position.y = get_viewport_rect().size.y
+		call_deferred(\"_foco_inicial\")
+
+func _foco_inicial() -> void:
+	if not is_visible_in_tree():
+		return
+	var botoes = find_children(\"*\", \"Button\", true, false)
+	if not botoes.is_empty():
+		botoes[0].grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed(\"ui_cancel\"):
+		get_viewport().set_input_as_handled()
+		_on_btn_voltar_pressed()
 
 func _process(delta: float) -> void:
-	if visible and caixa_texto:
+	if is_visible_in_tree() and caixa_texto:
 		caixa_texto.position.y -= velocidade * delta
 		
 		if caixa_texto.position.y + caixa_texto.size.y < 0:
@@ -25,6 +41,14 @@ func _process(delta: float) -> void:
 
 func _on_btn_voltar_pressed() -> void:
 	visible = false
+	_devolver_foco_menu()
+
+func _devolver_foco_menu() -> void:
+	var pai = get_parent()
+	if pai:
+		var btn = pai.find_child(\"BtnCreditos\")
+		if btn:
+			btn.call_deferred(\"grab_focus\")
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
@@ -53,6 +77,16 @@ shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
 shadow_size = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7flbs"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alf7g"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 1
 border_width_top = 1
@@ -188,12 +222,14 @@ offset_right = 225.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
 theme_override_colors/font_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
 theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_l88cm")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ilafw")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7flbs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_alf7g")
 text = "RETORNAR A TELA INICIAL"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1572406108]

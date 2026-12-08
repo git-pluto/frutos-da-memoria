@@ -26,7 +26,7 @@ BackgroundMusic="*uid://d1d6wmvo2xoiv"
 
 [display]
 
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [input]

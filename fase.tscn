@@ -402,6 +402,66 @@ offset_bottom = 31.894806
 theme_override_font_sizes/font_size = 26
 text = "0000"
 
+[node name="q" type="Sprite2D" parent="ponteiro" unique_id=962333124]
+self_modulate = Color(0.7792914, 0.7792914, 0.7792913, 0.5803922)
+position = Vector2(-23, 11)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_qcukj")
+
+[node name="Label" type="Label" parent="ponteiro/q" unique_id=840839567]
+offset_left = -7.0
+offset_top = -12.0
+offset_right = 33.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.288518, 0.28851798, 0.28851798, 1)
+text = "Q"
+metadata/_edit_use_anchors_ = true
+
+[node name="w" type="Sprite2D" parent="ponteiro" unique_id=1753688847]
+self_modulate = Color(0.7792914, 0.7792914, 0.7792913, 0.5803922)
+position = Vector2(-23, 42)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_qcukj")
+
+[node name="Label" type="Label" parent="ponteiro/w" unique_id=244813955]
+offset_left = -9.0
+offset_top = -12.0
+offset_right = 31.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.288518, 0.28851798, 0.28851798, 1)
+text = "W"
+metadata/_edit_use_anchors_ = true
+
+[node name="e" type="Sprite2D" parent="ponteiro" unique_id=552049370]
+self_modulate = Color(0.7792914, 0.7792914, 0.7792913, 0.5803922)
+position = Vector2(-23, 71)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_qcukj")
+
+[node name="Label" type="Label" parent="ponteiro/e" unique_id=650813313]
+offset_left = -6.0
+offset_top = -12.0
+offset_right = 34.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.288518, 0.28851798, 0.28851798, 1)
+text = "E"
+metadata/_edit_use_anchors_ = true
+
+[node name="r" type="Sprite2D" parent="ponteiro" unique_id=837128138]
+self_modulate = Color(0.7792914, 0.7792914, 0.7792913, 0.5803922)
+position = Vector2(-23, 102)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_qcukj")
+
+[node name="Label" type="Label" parent="ponteiro/r" unique_id=713982918]
+offset_left = -6.0
+offset_top = -12.0
+offset_right = 34.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.288518, 0.28851798, 0.28851798, 1)
+text = "R"
+metadata/_edit_use_anchors_ = true
+
 [node name="particulas" type="Node2D" parent="." unique_id=1583741937]
 position = Vector2(200, 520)
 

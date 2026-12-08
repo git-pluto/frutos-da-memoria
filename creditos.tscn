@@ -158,10 +158,9 @@ text = "
 — DESENVOLVIMENTO E PROGRAMAÇÃO —
 
 
-Ana Virgínia Braga Feitosa
-Natan Adams Nunes de Oliveira
-Pedro Henrique Barboza de Oliveira
-
+Natan
+Pluto
+Vivi
 
 — TRILHA SONORA —
 
@@ -185,28 +184,28 @@ Vicente Paiva & Jararaca
 
 — Contribuições específicas —
 
-Idealização - Ana Virgínia, Pedro Henrique
-Direção Visual - Pedro Henrique
+Idealização - Pluto, Vivi
+Direção Visual - Pluto
 
 Desenvolvimento e implementação da interface:
-Menu inicial - Ana Virgínia
-Menu de pausa - Ana Virgínia
-Menu de Opções - Ana Virgínia
-Tela de créditos - Ana Virgínia
-Menu seletor de fases - Natan Adams
+Menu inicial - Vivi
+Menu de pausa - Vivi
+Menu de Opções - Vivi
+Tela de créditos - Vivi
+Menu seletor de fases - Natan
 
 Desenvolvimento e implementação de sistemas:
-Sistema de Save & Load - Natan Adams
-Progresso entre fases - Natan Adams
-Shader aquarela - Ana Virgínia
-Leitor de notas e Impressor de partitura - Pedro Henrique
-Gerenciador de entrada - Pedro Henrique
-Contabilização de pontos - Pedro Henrique
-Disposição das notas por fase - Pedro Henrique
+Sistema de Save & Load - Natan
+Progresso entre fases - Natan
+Shader aquarela - Vivi
+Leitor de notas e Impressor de partitura - Pluto
+Gerenciador de entrada - Pluto
+Contabilização de pontos - Pluto
+Disposição das notas por fase - Pluto
 
 Parte visual (arte e animações):
-Seletor de fases - Natan Adams
-Demais imagens - Pedro Henrique
+Seletor de fases - Natan
+Demais imagens - Pluto
 
 
 — TECNOLOGIA —

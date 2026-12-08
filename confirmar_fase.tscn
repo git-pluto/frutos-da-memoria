@@ -26,20 +26,19 @@ func _input(event: InputEvent) -> void:
 "
 
 [node name="confirmar fase" type="Node2D" unique_id=1812235339]
-modulate = Color(1, 1, 1, 0)
 script = SubResource("GDScript_ad31w")
 
 [node name="Label" type="Label" parent="." unique_id=1734465638]
-offset_left = 254.0
-offset_top = 259.0
-offset_right = 893.0
-offset_bottom = 282.0
+offset_left = 358.0
+offset_top = 275.0
+offset_right = 799.0
+offset_bottom = 298.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Pressione cada botão de um dos seguintes conjuntos de entrada para iniciar a fase"
+text = "Pressione cada um dos botões a seguir para iniciar a fase"
 
 [node name="q" type="Sprite2D" parent="." unique_id=357798271]
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
-position = Vector2(521, 322)
+position = Vector2(577, 346)
 texture = ExtResource("1_ad31w")
 
 [node name="Label" type="Label" parent="q" unique_id=1108252384]
@@ -51,6 +50,7 @@ text = "Q"
 metadata/_edit_use_anchors_ = true
 
 [node name="q2" type="Sprite2D" parent="q" unique_id=1436913829]
+visible = false
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
 position = Vector2(88, 0)
 texture = ExtResource("1_ad31w")
@@ -65,7 +65,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="w" type="Sprite2D" parent="." unique_id=504938258]
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
-position = Vector2(521, 378)
+position = Vector2(577, 402)
 texture = ExtResource("1_ad31w")
 
 [node name="Label" type="Label" parent="w" unique_id=1117235159]
@@ -77,6 +77,7 @@ text = "W"
 metadata/_edit_use_anchors_ = true
 
 [node name="w2" type="Sprite2D" parent="w" unique_id=1312097506]
+visible = false
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
 position = Vector2(88, 0)
 texture = ExtResource("1_ad31w")
@@ -91,7 +92,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="e" type="Sprite2D" parent="." unique_id=471520546]
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
-position = Vector2(521, 436)
+position = Vector2(577, 460)
 texture = ExtResource("1_ad31w")
 
 [node name="Label" type="Label" parent="e" unique_id=1168036584]
@@ -103,6 +104,7 @@ text = "E"
 metadata/_edit_use_anchors_ = true
 
 [node name="e2" type="Sprite2D" parent="e" unique_id=243859037]
+visible = false
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
 position = Vector2(88, 0)
 texture = ExtResource("1_ad31w")
@@ -117,7 +119,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="r" type="Sprite2D" parent="." unique_id=2139352004]
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
-position = Vector2(521, 492)
+position = Vector2(577, 516)
 texture = ExtResource("1_ad31w")
 
 [node name="Label" type="Label" parent="r" unique_id=1486566806]
@@ -129,6 +131,7 @@ text = "R"
 metadata/_edit_use_anchors_ = true
 
 [node name="r2" type="Sprite2D" parent="r" unique_id=2010146113]
+visible = false
 self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
 position = Vector2(88, 0)
 texture = ExtResource("1_ad31w")
@@ -140,3 +143,12 @@ offset_right = 30.0
 offset_bottom = 11.0
 text = "LT"
 metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="." unique_id=76543829]
+modulate = Color(1, 1, 1, 0.16862746)
+offset_left = 410.0
+offset_top = 565.0
+offset_right = 740.0
+offset_bottom = 588.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Acumule pontos acertando as notas certas"

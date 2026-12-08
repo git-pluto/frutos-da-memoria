@@ -20,8 +20,10 @@ const MENU = preload(\"uid://dykc3wmgathi0\")
 func _ready() -> void:
 	Engine.time_scale = 1.0
 	tela_opcoes.visible = false
+	tela_creditos.visible = false
 	BackgroundMusic.fade_in()
-	create_tween().tween_property(fade_in,\"modulate\",Color.TRANSPARENT,3)
+	create_tween().tween_property(fade_in, \"modulate\", Color.TRANSPARENT, 3)
+	$VBoxContainer/BtnJogar.grab_focus()
 
 func _on_btn_jogar_pressed() -> void:
 	var a = create_tween()
@@ -34,7 +36,6 @@ func _on_btn_opcoes_pressed() -> void:
 
 func _on_btn_sair_pressed() -> void:
 	get_tree().quit()
-
 
 func _on_btn_creditos_pressed() -> void:
 	tela_creditos.visible = true
@@ -272,6 +273,8 @@ custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme = SubResource("Theme_pme7s")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_ttr8g")
 text = "JOGAR"
 
 [node name="BtnOpcoes" type="Button" parent="VBoxContainer" unique_id=1661892384]
@@ -279,6 +282,8 @@ custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme = SubResource("Theme_d7jsh")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_ttr8g")
 text = "OPÇÕES"
 
 [node name="BtnCreditos" type="Button" parent="VBoxContainer" unique_id=66755504]
@@ -286,6 +291,8 @@ custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme = SubResource("Theme_5x22u")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_ttr8g")
 text = "CRÉDITOS"
 
 [node name="BtnSair" type="Button" parent="VBoxContainer" unique_id=1215036621]
@@ -293,6 +300,8 @@ custom_minimum_size = Vector2(300, 44)
 layout_mode = 2
 size_flags_vertical = 4
 theme = SubResource("Theme_eqhbt")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_ttr8g")
 text = "SAIR"
 
 [node name="titulo" type="Label" parent="." unique_id=1521695078]

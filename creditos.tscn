@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d1r70s8e1yfij"]
 
+[ext_resource type="Texture2D" uid="uid://dxnukcqxikqlg" path="res://fundos/cachorrinho.png" id="1_ilafw"]
+
 [sub_resource type="GDScript" id="GDScript_7ms4c"]
 resource_name = "creditos.gd"
 script/source = "extends Control
@@ -8,14 +10,30 @@ script/source = "extends Control
 @export var velocidade : float = 60.0
 
 func _ready() -> void:
-	visibility_changed.connect(_resetar_posicao)
+	visibility_changed.connect(_ao_mudar_visibilidade)
+	if is_visible_in_tree():
+		call_deferred(\"_foco_inicial\")
 
-func _resetar_posicao() -> void:
-	if visible and caixa_texto:
-		caixa_texto.position.y = get_viewport_rect().size.y
+func _ao_mudar_visibilidade() -> void:
+	if is_visible_in_tree():
+		if caixa_texto:
+			caixa_texto.position.y = get_viewport_rect().size.y
+		call_deferred(\"_foco_inicial\")
+
+func _foco_inicial() -> void:
+	if not is_visible_in_tree():
+		return
+	var botoes = find_children(\"*\", \"Button\", true, false)
+	if not botoes.is_empty():
+		botoes[0].grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed(\"ui_cancel\"):
+		get_viewport().set_input_as_handled()
+		_on_btn_voltar_pressed()
 
 func _process(delta: float) -> void:
-	if visible and caixa_texto:
+	if is_visible_in_tree() and caixa_texto:
 		caixa_texto.position.y -= velocidade * delta
 		
 		if caixa_texto.position.y + caixa_texto.size.y < 0:
@@ -23,10 +41,78 @@ func _process(delta: float) -> void:
 
 func _on_btn_voltar_pressed() -> void:
 	visible = false
+	_devolver_foco_menu()
+
+func _devolver_foco_menu() -> void:
+	var pai = get_parent()
+	if pai:
+		var btn = pai.find_child(\"BtnCreditos\")
+		if btn:
+			btn.call_deferred(\"grab_focus\")
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
 font_size = 36
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l88cm"]
+bg_color = Color(0.12591085, 0.12591085, 0.12591082, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilafw"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35005867, 0.50538117, 0.28782684, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7flbs"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alf7g"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="GDScript" id="GDScript_7flbs"]
+script/source = "extends Node2D
+
+var textures = [load(\"res://fundos/cachorrinho.png\"),load(\"res://fundos/noite amigas.png\"),
+load(\"res://fundos/primeirospassos0.png\"),load(\"res://fundos/coracaopartido.png\")]
+
+func _ready() -> void:
+	while true:
+		get_child(randi_range(0,2)).texture = textures.pick_random()
+		await get_tree().create_timer(randi_range(3,5)).timeout
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	for i in get_children():
+		i.position.x += delta*1000
+		if i.position.x >= 5858: i.position.x = -3229
+"
 
 [node name="Creditos" type="Control" unique_id=2147283248]
 layout_mode = 3
@@ -46,7 +132,7 @@ offset_right = 7.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.35906908, 0.35906908, 0.35906908, 1)
+color = Color(0.072842576, 0.07284265, 0.072842635, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=471776343]
 layout_mode = 1
@@ -131,11 +217,99 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -225.0
-offset_top = -71.0
+offset_top = -39.0
 offset_right = 225.0
-offset_bottom = -40.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_colors/font_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_hover_color = Color(0.011203093, 0.011203093, 0.011203093, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_l88cm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ilafw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7flbs")
+theme_override_styles/focus = SubResource("StyleBoxFlat_alf7g")
 text = "RETORNAR A TELA INICIAL"
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1572406108]
+clip_children = 1
+layout_mode = 0
+offset_left = 1153.0
+offset_right = 2353.0
+offset_bottom = 80.0
+rotation = 1.5707964
+
+[node name="reel de fotos" type="Node2D" parent="ColorRect2" unique_id=1975960182]
+z_index = 2
+position = Vector2(312, -63)
+scale = Vector2(0.22359097, 0.21757528)
+script = SubResource("GDScript_7flbs")
+
+[node name="foto 1" type="Sprite2D" parent="ColorRect2/reel de fotos" unique_id=219744899]
+z_index = -2
+position = Vector2(-1797.9248, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("1_ilafw")
+
+[node name="foto 2" type="Sprite2D" parent="ColorRect2/reel de fotos" unique_id=2019904059]
+z_index = -2
+position = Vector2(2030.4941, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("1_ilafw")
+
+[node name="foto 3" type="Sprite2D" parent="ColorRect2/reel de fotos" unique_id=884196379]
+z_index = -2
+position = Vector2(5858.918, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("1_ilafw")
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1975258935]
+clip_children = 1
+layout_mode = 0
+offset_left = -1.0
+offset_top = 744.0
+offset_right = 1199.0
+offset_bottom = 824.0
+rotation = -1.5707964
+
+[node name="reel de fotos" type="Node2D" parent="ColorRect3" unique_id=468350467]
+z_index = 2
+position = Vector2(312, -63)
+scale = Vector2(0.22359097, 0.21757528)
+script = SubResource("GDScript_7flbs")
+
+[node name="foto 1" type="Sprite2D" parent="ColorRect3/reel de fotos" unique_id=2125755693]
+z_index = -2
+position = Vector2(-1797.9248, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("1_ilafw")
+
+[node name="foto 2" type="Sprite2D" parent="ColorRect3/reel de fotos" unique_id=134325219]
+z_index = -2
+position = Vector2(2030.4941, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("1_ilafw")
+
+[node name="foto 3" type="Sprite2D" parent="ColorRect3/reel de fotos" unique_id=619193016]
+z_index = -2
+position = Vector2(5858.918, 110.30664)
+scale = Vector2(1.0964395, 1)
+texture = ExtResource("1_ilafw")
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=2054060420]
+layout_mode = 0
+offset_top = -12.0
+offset_right = 150.0
+offset_bottom = 684.0
+color = Color(0.07, 0.07, 0.07, 0.9098039)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=160646515]
+layout_mode = 0
+offset_left = 1034.0
+offset_top = -6.0
+offset_right = 1184.0
+offset_bottom = 690.0
+color = Color(0.07, 0.07, 0.07, 0.9098039)
 
 [connection signal="pressed" from="BtnVoltar" to="." method="_on_btn_voltar_pressed"]

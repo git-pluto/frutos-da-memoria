@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d1dvjvpqbxr8n"]
 
+[ext_resource type="Texture2D" uid="uid://buxji6pejk867" path="res://fundos/enfeites.png" id="1_3ml7n"]
 [ext_resource type="PackedScene" uid="uid://b10wx10duxvie" path="res://opcoes.tscn" id="1_jd2x8"]
 
 [sub_resource type="GDScript" id="GDScript_7ms4c"]
@@ -10,13 +11,16 @@ script/source = "extends CanvasLayer
 @onready var tela_opcoes = $Opcoes
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	painel_pausa.visible = false
 	tela_opcoes.visible = false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(\"ui_cancel\"):
+		get_viewport().set_input_as_handled()
 		if tela_opcoes.visible:
 			tela_opcoes.visible = false
+			call_deferred(\"_foco_inicial\")
 		else:
 			alternar_pausa()
 
@@ -24,6 +28,20 @@ func alternar_pausa() -> void:
 	var esta_pausado = not get_tree().paused
 	get_tree().paused = esta_pausado
 	painel_pausa.visible = esta_pausado
+	if esta_pausado:
+		call_deferred(\"_foco_inicial\")
+	else:
+		tela_opcoes.visible = false
+		var foco = get_viewport().gui_get_focus_owner()
+		if foco:
+			foco.release_focus()
+
+func _foco_inicial() -> void:
+	var botoes = painel_pausa.find_children(\"*\", \"Button\", true, false)
+	for b in botoes:
+		if b.is_visible_in_tree():
+			b.grab_focus()
+			break
 
 func _on_btn_engrenagem_pressed() -> void:
 	alternar_pausa()
@@ -43,6 +61,45 @@ func _on_btn_menu_pressed() -> void:
 	get_tree().change_scene_to_file(\"res://menu_inicial.tscn\")
 "
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0gls"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kso7j"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25077403, 0.48845088, 0.5961739, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1pn8"]
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="Theme" id="Theme_atpth"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0.8953186, 0.7894315, 0.7697335, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_f0gls")
+Button/styles/normal = SubResource("StyleBoxFlat_kso7j")
+Button/styles/pressed = SubResource("StyleBoxFlat_m1pn8")
+
 [sub_resource type="GDScript" id="GDScript_jd2x8"]
 script/source = "extends Button
 
@@ -51,8 +108,84 @@ func _process(_delta: float) -> void:
 	modulate.a = lerp(0,1,(300-get_local_mouse_position().length())/300)
 "
 
-[sub_resource type="LabelSettings" id="LabelSettings_7ms4c"]
-font_size = 36
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jd2x8"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ml7n"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25077403, 0.48845088, 0.5961739, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tyo0u"]
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55727607, 0.3557537, 0.6667418, 1)
+border_blend = true
+shadow_color = Color(0.82606, 0.82606006, 0.82606, 0.6)
+shadow_size = 4
+
+[sub_resource type="Theme" id="Theme_f0gls"]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0.8953186, 0.7894315, 0.7697335, 1)
+Button/styles/hover = SubResource("StyleBoxFlat_jd2x8")
+Button/styles/normal = SubResource("StyleBoxFlat_3ml7n")
+Button/styles/pressed = SubResource("StyleBoxFlat_tyo0u")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_atpth"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wj3hg"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eh7v"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gd8f"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.893401, 0.5693346, 0.6651159, 1)
+shadow_color = Color(0.3654029, 3.6699697e-07, 2.6471912e-07, 0.37254903)
+shadow_size = 3
 
 [node name="MenuPausa" type="CanvasLayer" unique_id=167867501]
 process_mode = 3
@@ -65,21 +198,23 @@ offset_left = 6.0
 offset_top = 7.0
 offset_right = 56.0
 offset_bottom = 57.0
+theme = SubResource("Theme_atpth")
 text = "⚙"
 script = SubResource("GDScript_jd2x8")
 
 [node name="PainelPausa" type="ColorRect" parent="." unique_id=589914041]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 227.0
+offset_left = 282.0
 offset_top = 64.0
-offset_right = -259.0
-offset_bottom = -64.0
+offset_right = -362.0
+offset_bottom = -73.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.41981313, 0.41981313, 0.4198131, 1)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.9955804, 0.99558026, 0.99558026, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PainelPausa" unique_id=1413731226]
 layout_mode = 1
@@ -96,29 +231,47 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="PainelPausa/VBoxContainer" unique_id=1027382938]
+[node name="titulo2" type="Label" parent="PainelPausa/VBoxContainer" unique_id=861655412]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
 text = "JOGO PAUSADO"
-label_settings = SubResource("LabelSettings_7ms4c")
 horizontal_alignment = 1
 
 [node name="BtnContinuar" type="Button" parent="PainelPausa/VBoxContainer" unique_id=865980240]
 layout_mode = 2
+theme = SubResource("Theme_f0gls")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_atpth")
 text = "Continuar"
 
 [node name="BtnReiniciar" type="Button" parent="PainelPausa/VBoxContainer" unique_id=1797398324]
 layout_mode = 2
+theme = SubResource("Theme_f0gls")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_wj3hg")
 text = "Reiniciar Fase"
 
 [node name="BtnOpcoes" type="Button" parent="PainelPausa/VBoxContainer" unique_id=882858664]
 layout_mode = 2
+theme = SubResource("Theme_f0gls")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_8eh7v")
 text = "Opções"
 
 [node name="BtnMenu" type="Button" parent="PainelPausa/VBoxContainer" unique_id=1758490172]
 layout_mode = 2
+theme = SubResource("Theme_f0gls")
+theme_override_colors/font_focus_color = Color(0.89411765, 0.7882353, 0.76862746, 1)
+theme_override_styles/focus = SubResource("StyleBoxFlat_4gd8f")
 text = "Voltar ao Menu"
 
+[node name="Enfeites" type="Sprite2D" parent="PainelPausa" unique_id=1409477586]
+position = Vector2(253, 255)
+texture = ExtResource("1_3ml7n")
+
 [node name="Opcoes" parent="." unique_id=1603848645 instance=ExtResource("1_jd2x8")]
+visible = false
 
 [connection signal="pressed" from="BtnEngrenagem" to="." method="_on_btn_engrenagem_pressed"]
 [connection signal="pressed" from="PainelPausa/VBoxContainer/BtnContinuar" to="." method="_on_btn_continuar_pressed"]

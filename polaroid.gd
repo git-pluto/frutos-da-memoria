@@ -38,22 +38,23 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lclick") and ishover and liberada:
 		_abrir()
+	elif event.is_action_pressed("ui_accept") and has_focus():
+		get_viewport().set_input_as_handled()
+		_abrir()
 
 func _abrir() -> void:
 	selecionada.emit()
 	Global.atualfase = chave
 	get_node("../..").jogar()
 
-var ishover = false
-
-func _hover(entrou: bool) -> void:
+func _ao_mouse(entrou: bool) -> void:
 	ishover = entrou
 	if not liberada: return
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var escala := ESCALA_HOVER if entrou else 1.0
-	var rot := 0.0 if entrou else inclinacao_graus
+	var escala := ESCALA_HOVER if ativo else 1.0
+	var rot := 0.0 if ativo else inclinacao_graus
 	_tween.tween_property(self, "scale", Vector2(escala, escala), DURACAO_HOVER)
 	_tween.tween_property(self, "rotation_degrees", rot, DURACAO_HOVER)
 	z_index = 1 if entrou else 0

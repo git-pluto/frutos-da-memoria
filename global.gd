@@ -11,6 +11,48 @@ var velocidade = 0
 
 var velocidade_musica : float = 1.0
 
+const ORDEM_FASES = ["mamae eu quero", "eterno amigo", "coracao partido", "festa"]
+const nomes = {
+	"mamae eu quero": "primeiros passos",
+	"eterno amigo": "eterno amigo",
+	"coracao partido": "coração partido",
+	"festa": "felizes momentos"
+}
+
+var fases_liberadas : int = 1
+var pontuacoes = [0.0,0.0,0.0,0.0]
+
+const ARQUIVO_SAVE = "user://progresso.cfg"
+
+func _ready() -> void:
+	carregar_progresso()
+
+func carregar_progresso() -> void:
+	var cfg = ConfigFile.new()
+	if cfg.load(ARQUIVO_SAVE) != OK: return
+	fases_liberadas = clampi(int(cfg.get_value("progresso", "fases_liberadas", 1)), 1, ORDEM_FASES.size())
+	pontuacoes = cfg.get_value("progresso","pontuacoes", [0.0,0.0,0.0,0.0])
+	print(pontuacoes)
+
+func salvar_progresso() -> void:
+	var cfg = ConfigFile.new()
+	cfg.set_value("progresso", "fases_liberadas", fases_liberadas)
+	cfg.set_value("progresso", "pontuacoes", pontuacoes)
+	var erro = cfg.save(ARQUIVO_SAVE)
+	if erro != OK: push_warning("Nao foi possivel salvar o progresso: %s" % erro)
+
+func fase_liberada(chave: String) -> bool:
+	var i = ORDEM_FASES.find(chave)
+	return i != -1 and i < fases_liberadas
+
+func concluir_fase(chave: String, pontuacyon) -> void:
+	var i = ORDEM_FASES.find(chave)
+	if i == -1: return
+	if pontuacyon > pontuacoes[ORDEM_FASES.find(chave)]: pontuacoes[ORDEM_FASES.find(chave)] = pontuacyon
+	var novo = maxi(fases_liberadas, mini(i + 2, ORDEM_FASES.size()))
+	fases_liberadas = novo
+	salvar_progresso()
+
 var musicdata = {
 	"coracao partido" = {
 		"musica": "res://Tchaikovsky - Swan Lake (Swan Theme) - pianushko.mp3",
@@ -39,8 +81,8 @@ var musicdata = {
 		230,10,35,35,35,35,10,130,43,140,48,110,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,10, # CHORUS REPRISE
 		140,36,36,36,36,10,110,33,110,33 # ending
 		],
-		"imagem": "res://fundos/coracaopartido.png",
-		"max": 600,
+		"imagem": ["res://fundos/coracao0.png","res://fundos/coracao1.png","res://fundos/coracao2.png","res://fundos/coracao3.png"],
+		"max": 550,
 		"avanco debug": 0 #14700
 	},
 	"mamae eu quero" = {
@@ -63,8 +105,8 @@ var musicdata = {
 		48,48,40,110,40,120,30,30,160,80,50,32,15,15,32,72,32,15,15,32,70,32,15,15,32,70,50,30, # third chorus
 		48,48,48,35,35,90,30,35,70,20,20,110,100,30,32,15,15,32,72,32,15,15,32,70,32,15,15,32,70,50,40,
 		],
-		"imagem": 'res://fundos/primeirospassos0.png',
-		"max": 200,
+		"imagem": ["res://fundos/passos0.png","res://fundos/passos1.png","res://fundos/passos2.png","res://fundos/passos3.png"],
+		"max": 220,
 		"avanco debug": 0
 	},
 	"eterno amigo" = {
@@ -90,7 +132,7 @@ var musicdata = {
 		30,30,30,30,30,30,30,30,30,30,30,65,25,40,40,40,35,50,55,20,
 		105,55,55,55,120,30,30,225,220,135,55,55,55,110,30,30,30, # final chorus
 		],
-		"imagem": "res://fundos/cachorrinho.png",
+		"imagem": ["res://fundos/cachorro0.png","res://fundos/cachorro1.png","res://fundos/cachorro2.png","res://fundos/cachorro3.png"],
 		"max": 345,
 		"avanco debug": 0
 	},
@@ -121,7 +163,7 @@ var musicdata = {
 		55,45,55,45,55,30,30,50,30,40.0,55,45,50,45,55,30,30,40,
 		36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,40,20.0,60 # finalizacao
 		],
-		"imagem": "res://fundos/noite amigas.png",
+		"imagem": ["res://fundos/noite0.png","res://fundos/noite1.png","res://fundos/noite2.png","res://fundos/noite3.png"],
 		"max": 340,
 		"avanco debug": 0
 	}

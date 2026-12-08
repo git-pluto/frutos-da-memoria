@@ -71,7 +71,7 @@ var musicdata = {
 		230,10,35,35,35,35,10,130,43,140,48,110,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,10, # CHORUS REPRISE
 		140,36,36,36,36,10,110,33,110,33 # ending
 		],
-		"imagem": "res://fundos/coracaopartido.png",
+		"imagem": ["res://fundos/coracao0.png","res://fundos/coracao1.png","res://fundos/coracao2.png","res://fundos/coracao3.png"],
 		"max": 600,
 		"avanco debug": 0 #14700
 	},
@@ -95,8 +95,8 @@ var musicdata = {
 		48,48,40,110,40,120,30,30,160,80,50,32,15,15,32,72,32,15,15,32,70,32,15,15,32,70,50,30, # third chorus
 		48,48,48,35,35,90,30,35,70,20,20,110,100,30,32,15,15,32,72,32,15,15,32,70,32,15,15,32,70,50,40,
 		],
-		"imagem": 'res://fundos/primeirospassos0.png',
-		"max": 200,
+		"imagem": ["res://fundos/passos0.png","res://fundos/passos1.png","res://fundos/passos2.png","res://fundos/passos3.png"],
+		"max": 220,
 		"avanco debug": 0
 	},
 	"eterno amigo" = {
@@ -122,7 +122,7 @@ var musicdata = {
 		30,30,30,30,30,30,30,30,30,30,30,65,25,40,40,40,35,50,55,20,
 		105,55,55,55,120,30,30,225,220,135,55,55,55,110,30,30,30, # final chorus
 		],
-		"imagem": "res://fundos/cachorrinho.png",
+		"imagem": ["res://fundos/cachorro0.png","res://fundos/cachorro1.png","res://fundos/cachorro2.png","res://fundos/cachorro3.png"],
 		"max": 345,
 		"avanco debug": 0
 	},
@@ -153,7 +153,7 @@ var musicdata = {
 		55,45,55,45,55,30,30,50,30,40.0,55,45,50,45,55,30,30,40,
 		36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,40,20.0,60 # finalizacao
 		],
-		"imagem": "res://fundos/noite amigas.png",
+		"imagem": ["res://fundos/noite0.png","res://fundos/noite1.png","res://fundos/noite2.png","res://fundos/noite3.png"],
 		"max": 340,
 		"avanco debug": 0
 	}

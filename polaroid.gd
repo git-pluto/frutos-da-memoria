@@ -20,9 +20,10 @@ func _ready() -> void:
 	rotation_degrees = inclinacao_graus
 	mouse_entered.connect(_hover.bind(true))
 	mouse_exited.connect(_hover.bind(false))
-	sprite.texture = load(Global.musicdata[chave]["imagem"])
 	_criar_capa()
 	atualizar_bloqueio()
+	# sprite.texture = load(Global.musicdata[chave]["imagem"])
+	push_warning("ajeitar aq")
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lclick") and ishover and liberada:

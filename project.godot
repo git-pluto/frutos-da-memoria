@@ -13,7 +13,7 @@ config_version=5
 config/name="frutos da memoria"
 run/main_scene="uid://c8ebibwjcnxt5"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://fundos/icon.svg"
+config/icon="uid://dif1mvu24gtk8"
 
 [audio]
 

@@ -13,6 +13,8 @@ config_version=5
 config/name="frutos da memoria"
 run/main_scene="uid://c8ebibwjcnxt5"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(1, 1, 1, 1)
+boot_splash/image="uid://8jny1tt3353j"
 config/icon="uid://dif1mvu24gtk8"
 
 [audio]

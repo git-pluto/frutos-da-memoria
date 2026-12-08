@@ -34,7 +34,8 @@ var pontuacoes = [0.0,0.0,0.0,0.0]
 const ARQUIVO_SAVE = "user://progresso.cfg"
 
 func _ready() -> void:
-	carregar_progresso()
+	pass
+	# carregar_progresso()
 
 func carregar_progresso() -> void:
 	var cfg = ConfigFile.new()
@@ -44,11 +45,12 @@ func carregar_progresso() -> void:
 	print(pontuacoes)
 
 func salvar_progresso() -> void:
-	var cfg = ConfigFile.new()
-	cfg.set_value("progresso", "fases_liberadas", fases_liberadas)
-	cfg.set_value("progresso", "pontuacoes", pontuacoes)
-	var erro = cfg.save(ARQUIVO_SAVE)
-	if erro != OK: push_warning("Nao foi possivel salvar o progresso: %s" % erro)
+	pass
+	#var cfg = ConfigFile.new()
+	#cfg.set_value("progresso", "fases_liberadas", fases_liberadas)
+	#cfg.set_value("progresso", "pontuacoes", pontuacoes)
+	#var erro = cfg.save(ARQUIVO_SAVE)
+	#if erro != OK: push_warning("Nao foi possivel salvar o progresso: %s" % erro)
 
 func fase_liberada(chave: String) -> bool:
 	var i = ORDEM_FASES.find(chave)

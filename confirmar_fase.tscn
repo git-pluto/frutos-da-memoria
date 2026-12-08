@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dqt6qeg8iatop"]
+
+[ext_resource type="Texture2D" uid="uid://8jny1tt3353j" path="res://fundos/square.png" id="1_ad31w"]
+
+[sub_resource type="GDScript" id="GDScript_ad31w"]
+script/source = "extends Node2D
+
+const FASE = preload(\"uid://bcvojailafxm0\")
+
+@onready var a = [$q,$w,$e,$r]
+
+func _ready() -> void:
+	create_tween().tween_property(self,\"modulate\",Color.WHITE,0.1)
+
+func _input(event: InputEvent) -> void:
+	for i in 4:
+		if event.is_action_pressed([\"a\",\"b\",\"c\",\"d\"][i]):
+			get_child(i+1).visible = false
+			a[i] = null
+	if a == [null,null,null,null]:
+		a = []
+		await get_tree().create_timer(0.1).timeout
+		visible = false
+		await get_tree().create_timer(0.1).timeout
+		get_tree().change_scene_to_packed(FASE)
+"
+
+[node name="confirmar fase" type="Node2D" unique_id=1812235339]
+modulate = Color(1, 1, 1, 0)
+script = SubResource("GDScript_ad31w")
+
+[node name="Label" type="Label" parent="." unique_id=1734465638]
+offset_left = 254.0
+offset_top = 259.0
+offset_right = 893.0
+offset_bottom = 282.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Pressione cada botão de um dos seguintes conjuntos de entrada para iniciar a fase"
+
+[node name="q" type="Sprite2D" parent="." unique_id=357798271]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(521, 322)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="q" unique_id=1108252384]
+offset_left = -7.0
+offset_top = -12.0
+offset_right = 33.0
+offset_bottom = 11.0
+text = "Q"
+metadata/_edit_use_anchors_ = true
+
+[node name="q2" type="Sprite2D" parent="q" unique_id=1436913829]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(88, 0)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="q/q2" unique_id=18024766]
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 30.0
+offset_bottom = 11.0
+text = "RB"
+metadata/_edit_use_anchors_ = true
+
+[node name="w" type="Sprite2D" parent="." unique_id=504938258]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(521, 378)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="w" unique_id=1117235159]
+offset_left = -9.0
+offset_top = -12.0
+offset_right = 31.0
+offset_bottom = 11.0
+text = "W"
+metadata/_edit_use_anchors_ = true
+
+[node name="w2" type="Sprite2D" parent="w" unique_id=1312097506]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(88, 0)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="w/w2" unique_id=602590128]
+offset_left = -9.0
+offset_top = -12.0
+offset_right = 31.0
+offset_bottom = 11.0
+text = "LB"
+metadata/_edit_use_anchors_ = true
+
+[node name="e" type="Sprite2D" parent="." unique_id=471520546]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(521, 436)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="e" unique_id=1168036584]
+offset_left = -6.0
+offset_top = -12.0
+offset_right = 34.0
+offset_bottom = 11.0
+text = "E"
+metadata/_edit_use_anchors_ = true
+
+[node name="e2" type="Sprite2D" parent="e" unique_id=243859037]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(88, 0)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="e/e2" unique_id=372775891]
+offset_left = -9.0
+offset_top = -12.0
+offset_right = 31.0
+offset_bottom = 11.0
+text = "RT"
+metadata/_edit_use_anchors_ = true
+
+[node name="r" type="Sprite2D" parent="." unique_id=2139352004]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(521, 492)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="r" unique_id=1486566806]
+offset_left = -6.0
+offset_top = -12.0
+offset_right = 34.0
+offset_bottom = 11.0
+text = "R"
+metadata/_edit_use_anchors_ = true
+
+[node name="r2" type="Sprite2D" parent="r" unique_id=2010146113]
+self_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+position = Vector2(88, 0)
+texture = ExtResource("1_ad31w")
+
+[node name="Label" type="Label" parent="r/r2" unique_id=672301438]
+offset_left = -10.0
+offset_top = -12.0
+offset_right = 30.0
+offset_bottom = 11.0
+text = "LT"
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://chaka25cl5vxu"]
+
+[sub_resource type="GDScript" id="GDScript_6wkgk"]
+script/source = "extends Node2D
+
+@onready var label: Label = $Label
+const MENU = preload(\"uid://dykc3wmgathi0\")
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var txt = Global.frases[Global.atualfase]
+	label.text = \"\"
+	for i in txt:
+		await get_tree().create_timer(0.04).timeout
+		label.text += i
+		if [\"\\n\",\"!\",\"?\",\",\",\".\"].has(i): await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.8).timeout
+	var a = create_tween()
+	a.tween_property(self,\"modulate:a\",0,0.3)
+	await a.finished
+	if Global.atualfase == \"festa\":
+		Global.autocreditos = true
+		get_tree().change_scene_to_file(\"res://menu_inicial.tscn\")
+	else:
+		get_tree().change_scene_to_file(\"res://menu.tscn\")
+"
+
+[node name="frase final" type="Node2D" unique_id=1195631682]
+position = Vector2(562, 286)
+script = SubResource("GDScript_6wkgk")
+
+[node name="Label" type="Label" parent="." unique_id=717424137]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -317.5
+offset_right = 317.5
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_constants/line_spacing = -4
+text = "\"lembra de mim?\"
+
+Claro! lembro sim...
+Naquele tempo, cabia o mundo inteiro no intervalo entre teu passo e meu abraço."
+horizontal_alignment = 1

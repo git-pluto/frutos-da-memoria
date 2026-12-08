@@ -20,17 +20,15 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if tela_opcoes.visible:
 			tela_opcoes.visible = false
-			call_deferred(\"_foco_inicial\")
 		else:
 			alternar_pausa()
+	elif event.is_action_pressed(\"xis\"): _foco_inicial()
 
 func alternar_pausa() -> void:
 	var esta_pausado = not get_tree().paused
 	get_tree().paused = esta_pausado
 	painel_pausa.visible = esta_pausado
-	if esta_pausado:
-		call_deferred(\"_foco_inicial\")
-	else:
+	if not esta_pausado:
 		tela_opcoes.visible = false
 		var foco = get_viewport().gui_get_focus_owner()
 		if foco:

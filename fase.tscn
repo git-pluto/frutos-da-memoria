@@ -88,6 +88,8 @@ const BRANCO = preload(\"res://fundos/branco.png\")
 
 @onready var fade_in: Sprite2D = $\"fade in\"
 const MENU = preload(\"res://menu.tscn\")
+const FRASE_FINAL = preload(\"uid://chaka25cl5vxu\")
+
 var imagens = []
 
 # Called when the node enters the scene tree for the first time.
@@ -101,7 +103,7 @@ func _ready() -> void:
 func sumir():
 	var a = create_tween().tween_property(fade_in,\"modulate\",Color.WHITE,7)
 	await a.finished
-	get_tree().change_scene_to_packed(MENU)
+	get_tree().change_scene_to_packed(FRASE_FINAL)
 
 func botarimagens(arr):
 	imagens = []

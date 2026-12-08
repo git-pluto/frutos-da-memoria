@@ -27,13 +27,13 @@ func _ready() -> void:
 	var censored = ""
 	var n = Global.ORDEM_FASES.find(chave)
 	for i in txt:
-		if Global.pontuacoes[n]**2 > randf_range(0,1): censored+= i
+		if (Global.pontuacoes[n]**2)+0.05 > randf_range(0,1): censored+= i
 		else: censored += ["*","_","@","!","-","?","&","-","...","?","?","?"].pick_random()
 	titulo.text = censored
 	titulo.modulate.a = Global.pontuacoes[n]**2
 	if not liberada:
 		_criar_capa()
-	else: sprite.self_modulate = lerp(Color(0.096, 0.096, 0.096, 0.678),Color.WHITE,Global.pontuacoes[n]**2)
+	else: sprite.self_modulate = lerp(Color(0.1, 0.1, 0.1, 0.18),Color.WHITE,Global.pontuacoes[n]**2)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lclick") and ishover and liberada:

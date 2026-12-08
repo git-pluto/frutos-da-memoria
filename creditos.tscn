@@ -10,15 +10,11 @@ script/source = "extends Control
 @export var velocidade : float = 60.0
 
 func _ready() -> void:
-	visibility_changed.connect(_ao_mudar_visibilidade)
-	if is_visible_in_tree():
-		call_deferred(\"_foco_inicial\")
+	caixa_texto.position.y = 666
 
-func _ao_mudar_visibilidade() -> void:
-	if is_visible_in_tree():
-		if caixa_texto:
-			caixa_texto.position.y = get_viewport_rect().size.y
-		call_deferred(\"_foco_inicial\")
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"xis\"):
+		_foco_inicial()
 
 func _foco_inicial() -> void:
 	if not is_visible_in_tree():
@@ -41,7 +37,7 @@ func _process(delta: float) -> void:
 
 func _on_btn_voltar_pressed() -> void:
 	visible = false
-	_devolver_foco_menu()
+	#_devolver_foco_menu()
 
 func _devolver_foco_menu() -> void:
 	var pai = get_parent()
@@ -142,42 +138,33 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -225.0
-offset_top = -20.0
+offset_top = 343.5
 offset_right = 225.0
-offset_bottom = 20.0
+offset_bottom = 2984.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 
 [node name="creditos" type="Label" parent="VBoxContainer" unique_id=1890148975]
 layout_mode = 2
-text = "CRÉDITOS"
+text = "FRUTOS DA MEMÓRIA"
 label_settings = SubResource("LabelSettings_7ms4c")
 horizontal_alignment = 1
 
 [node name="nomesERoles" type="Label" parent="VBoxContainer" unique_id=67540829]
 layout_mode = 2
-text = "FRUTOS DA MEMÓRIA
-
+text = "
 
 — DESENVOLVIMENTO E PROGRAMAÇÃO —
+
+
 Ana Virgínia Braga Feitosa
-Pedro Henrique Barboza de Oliveira
 Natan Adams Nunes de Oliveira
-
-
-— GAME DESIGN E MAPEAMENTO DE RITMO —
-Ana Virgínia Braga Feitosa
-Pedro Henrique Barboza de Oliveira
-Natan Adams Nunes de Oliveira
-
-
-— ARTE, INTERFACE E SHADERS —
-Ana Virgínia Braga Feitosa
 Pedro Henrique Barboza de Oliveira
 
 
 — TRILHA SONORA —
+
 
 \"Tico-Tico no Fubá\"
 Zequinha de Abreu
@@ -196,9 +183,36 @@ Vicente Paiva & Jararaca
 (Interpretação: Carmen Miranda)
 
 
-— TECNOLOGIA —
-Desenvolvido com Godot Engine
+— Contribuições específicas —
 
+Idealização - Ana Virgínia, Pedro Henrique
+Direção Visual - Pedro Henrique
+
+Desenvolvimento e implementação da interface:
+Menu inicial - Ana Virgínia
+Menu de pausa - Ana Virgínia
+Menu de Opções - Ana Virgínia
+Tela de créditos - Ana Virgínia
+Menu seletor de fases - Natan Adams
+
+Desenvolvimento e implementação de sistemas:
+Sistema de Save & Load - Natan Adams
+Progresso entre fases - Natan Adams
+Shader aquarela - Ana Virgínia
+Leitor de notas e Impressor de partitura - Pedro Henrique
+Gerenciador de entrada - Pedro Henrique
+Contabilização de pontos - Pedro Henrique
+Disposição das notas por fase - Pedro Henrique
+
+Parte visual (arte e animações):
+Seletor de fases - Natan Adams
+Demais imagens - Pedro Henrique
+
+
+— TECNOLOGIA —
+Desenvolvido em Godot Engine, 4.7 Stable
+
+Nenhum uso de Inteligência Artifical foi presente no desenvolvimento deste projeto.
 
 — AGRADECIMENTOS ESPECIAIS —
 Filhotinhos da Kaira, Black e Funny

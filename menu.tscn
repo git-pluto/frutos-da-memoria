@@ -9,6 +9,7 @@ script/source = "extends Control
 
 @onready var fade_in: Sprite2D = $\"fade in\"
 const FASE = preload(\"res://fase.tscn\")
+const CONFIRMAR_FASE = preload(\"uid://dqt6qeg8iatop\")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -25,7 +26,7 @@ func jogar():
 	var a = create_tween()
 	a.tween_property(fade_in,\"modulate\",Color.WHITE,0.5)
 	await a.finished
-	get_tree().change_scene_to_packed(FASE)
+	get_tree().change_scene_to_packed(CONFIRMAR_FASE)
 "
 
 [node name="Menu" type="Control" unique_id=1544737989]
@@ -56,6 +57,7 @@ mouse_filter = 2
 layout_mode = 0
 offset_top = 8.0
 offset_bottom = 268.0
+focus_mode = 2
 chave = "mamae eu quero"
 inclinacao_graus = -2.0
 
@@ -63,6 +65,7 @@ inclinacao_graus = -2.0
 layout_mode = 0
 offset_left = 260.0
 offset_right = 480.0
+focus_mode = 2
 chave = "eterno amigo"
 inclinacao_graus = 1.5
 
@@ -72,6 +75,7 @@ offset_left = 520.0
 offset_top = 4.0
 offset_right = 740.0
 offset_bottom = 264.0
+focus_mode = 2
 chave = "coracao partido"
 inclinacao_graus = -1.0
 
@@ -81,6 +85,7 @@ offset_left = 780.0
 offset_top = -6.0
 offset_right = 1000.0
 offset_bottom = 254.0
+focus_mode = 2
 chave = "festa"
 inclinacao_graus = 2.0
 

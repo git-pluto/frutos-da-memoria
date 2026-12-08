@@ -11,16 +11,17 @@ script/source = "extends Control
 @onready var opcao_velocidade = find_child(\"OpcaoVelocidade\")
 @onready var dimensaoslider: HSlider = $VBoxContainer/Dimensaoslider
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(\"xis\"):
+		_foco_inicial()
+
 func _ready() -> void:
 	atualizar_interface()
 	visibility_changed.connect(_ao_mudar_visibilidade)
-	if is_visible_in_tree():
-		call_deferred(\"_foco_inicial\")
 
 func _ao_mudar_visibilidade() -> void:
 	if is_visible_in_tree():
 		atualizar_interface()
-		call_deferred(\"_foco_inicial\")
 
 func _foco_inicial() -> void:
 	if not is_visible_in_tree():
@@ -80,7 +81,7 @@ func _on_btn_salvar_pressed() -> void:
 func _on_btn_cancelar_pressed() -> void:
 	atualizar_interface()
 	visible = false
-	_devolver_foco_menu()
+	#_devolver_foco_menu()
 
 func _devolver_foco_menu() -> void:
 	var pai = get_parent()

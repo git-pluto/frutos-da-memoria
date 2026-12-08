@@ -23,7 +23,10 @@ func _ready() -> void:
 	tela_creditos.visible = false
 	BackgroundMusic.fade_in()
 	create_tween().tween_property(fade_in, \"modulate\", Color.TRANSPARENT, 3)
-	$VBoxContainer/BtnJogar.grab_focus()
+	#$VBoxContainer/BtnJogar.grab_focus()
+	if Global.autocreditos:
+		Global.autocreditos = false
+		_on_btn_creditos_pressed()
 
 func _on_btn_jogar_pressed() -> void:
 	var a = create_tween()
@@ -39,6 +42,7 @@ func _on_btn_sair_pressed() -> void:
 
 func _on_btn_creditos_pressed() -> void:
 	tela_creditos.visible = true
+	tela_creditos._ready()
 "
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttr8g"]

@@ -1,5 +1,7 @@
 extends Node
 
+var autocreditos = false
+
 var SPEED = 100
 var width_range = 0.7
 var rythm = 1
@@ -17,6 +19,13 @@ const nomes = {
 	"eterno amigo": "eterno amigo",
 	"coracao partido": "coração partido",
 	"festa": "felizes momentos"
+}
+
+const frases = {
+	"mamae eu quero": '"lembra de mim?"\n\nClaro! lembro sim...\nNaquele tempo, cabia o mundo inteiro no intervalo entre teu passo e meu abraço.',
+	"eterno amigo": 'Hoje eu esqueço o nome de tanta gente... não dele.\n\nSe fecho os olhos ainda lembro do morno peso dele dormindo em meu colo.',
+	"coracao partido": '"O que é mãe? Parece tensa..."\n\nO tempo apaga tanta coisa boa,\nmas faz questão de me lembrar do exato momento que o chão sumiu bem debaixo dos meus pés...',
+	"festa": '"E dessas aqui, mãe? Você lembra??"\n\nCéus, e como eu poderia esquecer?\nNosso carinho sempre foi mútuo.\nCom elas, nenhum sequer segundo passou em vão.'
 }
 
 var fases_liberadas : int = 1
@@ -82,7 +91,7 @@ var musicdata = {
 		140,36,36,36,36,10,110,33,110,33 # ending
 		],
 		"imagem": ["res://fundos/coracao0.png","res://fundos/coracao1.png","res://fundos/coracao2.png","res://fundos/coracao3.png"],
-		"max": 550,
+		"max": 500,
 		"avanco debug": 0 #14700
 	},
 	"mamae eu quero" = {
@@ -107,7 +116,7 @@ var musicdata = {
 		],
 		"imagem": ["res://fundos/passos0.png","res://fundos/passos1.png","res://fundos/passos2.png","res://fundos/passos3.png"],
 		"max": 220,
-		"avanco debug": 0
+		"avanco debug": 0 #10000
 	},
 	"eterno amigo" = {
 		"musica": "res://Tchaikovsky - Pas de Deux - The Nutcracker (Shortened version) - Janadys Ábrego.mp3",
@@ -164,7 +173,7 @@ var musicdata = {
 		36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,40,20.0,60 # finalizacao
 		],
 		"imagem": ["res://fundos/noite0.png","res://fundos/noite1.png","res://fundos/noite2.png","res://fundos/noite3.png"],
-		"max": 340,
+		"max": 320,
 		"avanco debug": 0
 	}
 }

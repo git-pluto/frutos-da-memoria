@@ -14,6 +14,7 @@
 script/source = "extends Node2D
 
 # adicionar ruído quando a pessoa tiver apertando a nota na hora errada
+@onready var pontuation: Node2D = $ponteiro/pontuation
 
 var notas = [false,false,false,false]
 var press = [false,false,false,false]
@@ -35,6 +36,7 @@ func _process(delta: float) -> void:
 			else: pontuacao += delta/8
 	if pontuacao < 0: pontuacao = 0
 	imagem_aquarela_da_silva.valor(pontuacao/pontmax)
+	pontuation.doset(pontuacao)
 	#if Input.is_action_pressed(\"plus\"): pontuacao += delta*100
 	#if Input.is_action_pressed(\"minus\"): pontuacao -= delta*100
 
@@ -258,6 +260,31 @@ func _input(event: InputEvent) -> void:
 			camera.zoom -= Vector2(0.1,0.1)*0.02
 "
 
+[sub_resource type="GDScript" id="GDScript_xuucj"]
+script/source = "extends Node2D
+@onready var shadow: Label = $shadow
+@onready var text: Label = $GPUParticles2D/text
+
+@onready var gpu_particles_2d: CPUParticles2D = $GPUParticles2D
+
+var prev = 0
+var heat = 0
+
+func doset(x):
+	var t = str(int(floor(x*10))).pad_zeros(4)
+	shadow.text = t
+	text.text = t
+	heat += x - prev
+	heat = clamp(heat,-5,5)
+	prev = x
+	if heat > 0:
+		gpu_particles_2d.modulate = lerp(Color.WHITE,Color.CYAN,heat/5)
+	else: gpu_particles_2d.modulate = lerp(Color.WHITE,Color.DARK_RED,heat/-5)
+	var a = max((heat/50.0),0)
+	gpu_particles_2d.scale_amount_max = a
+	gpu_particles_2d.scale_amount_min = a/2
+"
+
 [sub_resource type="Curve" id="Curve_v5c45"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.1685421, 0.0, 0, 0]
 point_count = 2
@@ -334,6 +361,42 @@ color = Color(0, 0, 0, 1)
 [node name="impressora" type="Node2D" parent="ponteiro" unique_id=211345586]
 z_index = -2
 script = SubResource("GDScript_rxs28")
+
+[node name="pontuation" type="Node2D" parent="ponteiro" unique_id=588494373]
+position = Vector2(-177, 96)
+skew = -0.2268928
+script = SubResource("GDScript_xuucj")
+
+[node name="shadow" type="Label" parent="ponteiro/pontuation" unique_id=555884283]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "0000"
+
+[node name="GPUParticles2D" type="CPUParticles2D" parent="ponteiro/pontuation" unique_id=322357287]
+position = Vector2(31.307396, 3.0789123)
+amount = 50
+texture = ExtResource("1_qcukj")
+emission_shape = 3
+emission_rect_extents = Vector2(27.17, 1)
+direction = Vector2(0, 0)
+gravity = Vector2(0, -50)
+tangential_accel_min = -47.05
+tangential_accel_max = 50.93
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+color = Color(0.41981313, 0.41981313, 0.4198131, 1)
+anim_speed_max = 128.0
+
+[node name="text" type="Label" parent="ponteiro/pontuation/GPUParticles2D" unique_id=1304471116]
+self_modulate = Color(0.83889705, 0.83889705, 0.838897, 1)
+offset_left = -29.076523
+offset_top = -4.105194
+offset_right = 29.923477
+offset_bottom = 31.894806
+theme_override_font_sizes/font_size = 26
+text = "0000"
 
 [node name="particulas" type="Node2D" parent="." unique_id=1583741937]
 position = Vector2(200, 520)

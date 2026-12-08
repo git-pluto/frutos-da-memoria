@@ -63,8 +63,8 @@ var musicdata = {
 		48,48,40,110,40,120,30,30,160,80,50,32,15,15,32,72,32,15,15,32,70,32,15,15,32,70,50,30, # third chorus
 		48,48,48,35,35,90,30,35,70,20,20,110,100,30,32,15,15,32,72,32,15,15,32,70,32,15,15,32,70,50,40,
 		],
-		"imagem": '["res://fundos/passos0.png","res://fundos/passos1.png","res://fundos/passos2.png","res://fundos/passos3.png"]',
-		"max": 200,
+		"imagem": ["res://fundos/passos0.png","res://fundos/passos1.png","res://fundos/passos2.png","res://fundos/passos3.png"],
+		"max": 220,
 		"avanco debug": 0
 	},
 	"eterno amigo" = {

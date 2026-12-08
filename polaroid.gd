@@ -4,6 +4,7 @@ signal selecionada
 @onready var sprite: Sprite2D = $ColorRect/sprite
 @export var chave = ""
 @export var inclinacao_graus := 0.0
+@onready var titulo: Label = $Titulo
 
 const ESCALA_HOVER := 1.06
 const DURACAO_HOVER := 0.12
@@ -12,18 +13,27 @@ const COR_FUNDO_BLOQUEADA := Color(0.17, 0.16, 0.19)
 const COR_CADEADO := Color(0.83, 0.79, 0.70)
 
 var _tween: Tween
-var _capa: Control
 var liberada := true
 
 func _ready() -> void:
+	
 	pivot_offset = custom_minimum_size / 2.0
 	rotation_degrees = inclinacao_graus
 	mouse_entered.connect(_hover.bind(true))
 	mouse_exited.connect(_hover.bind(false))
-	_criar_capa()
 	atualizar_bloqueio()
-	# sprite.texture = load(Global.musicdata[chave]["imagem"])
-	push_warning("ajeitar aq")
+	if Global.musicdata[chave]["imagem"] is Array: sprite.texture = load(Global.musicdata[chave]["imagem"][3])
+	var txt = Global.nomes[chave]
+	var censored = ""
+	var n = Global.ORDEM_FASES.find(chave)
+	for i in txt:
+		if Global.pontuacoes[n]**2 > randf_range(0,1): censored+= i
+		else: censored += ["*","_","@","!","-","?","&","-","...","?","?","?"].pick_random()
+	titulo.text = censored
+	titulo.modulate.a = Global.pontuacoes[n]**2
+	if not liberada:
+		_criar_capa()
+	else: sprite.self_modulate = lerp(Color(0.096, 0.096, 0.096, 0.678),Color.WHITE,Global.pontuacoes[n]**2)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("lclick") and ishover and liberada:
@@ -50,32 +60,12 @@ func _hover(entrou: bool) -> void:
 
 func atualizar_bloqueio() -> void:
 	liberada = Global.fase_liberada(chave)
-	_capa.visible = not liberada
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if liberada else Control.CURSOR_ARROW
 
+@onready var cadeado: Sprite2D = $ColorRect/Cadeado
+
 func _criar_capa() -> void:
-	_capa = Control.new()
-	_capa.position = Vector2(17, 17)
-	_capa.size = Vector2(186, 186)
-	_capa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_capa.draw.connect(_desenhar_capa)
-	add_child(_capa)
-
-func _desenhar_capa() -> void:
-	var tamanho := _capa.size
-	_capa.draw_rect(Rect2(Vector2.ZERO, tamanho), COR_FUNDO_BLOQUEADA)
-
-	var centro := tamanho / 2.0
-	var argola_centro := centro + Vector2(0, -17)
-	_capa.draw_arc(argola_centro, 20.0, PI, TAU, 24, COR_CADEADO, 8.0)
-	_capa.draw_line(argola_centro + Vector2(-20, 0), argola_centro + Vector2(-20, 14), COR_CADEADO, 8.0)
-	_capa.draw_line(argola_centro + Vector2(20, 0), argola_centro + Vector2(20, 14), COR_CADEADO, 8.0)
-
-	var corpo := StyleBoxFlat.new()
-	corpo.bg_color = COR_CADEADO
-	corpo.set_corner_radius_all(8)
-	_capa.draw_style_box(corpo, Rect2(centro + Vector2(-32, -9), Vector2(64, 50)))
-
-	var fechadura_centro := centro + Vector2(0, 12)
-	_capa.draw_circle(fechadura_centro, 6.0, COR_FUNDO_BLOQUEADA)
-	_capa.draw_rect(Rect2(fechadura_centro + Vector2(-3, 2), Vector2(6, 14)), COR_FUNDO_BLOQUEADA)
+	cadeado.visible = true
+	sprite.self_modulate = Color(0.096, 0.096, 0.096, 0.678)
+	cadeado.rotation_degrees += randf_range(-10,10)
+	cadeado.scale.x *= [1,-1].pick_random()

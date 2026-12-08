@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://xbqf81ow8pl7"]
 
 [ext_resource type="Script" uid="uid://ox3tgwiajer4" path="res://polaroid.gd" id="1_polaroid"]
-[ext_resource type="Texture2D" uid="uid://brxyef43hba4d" path="res://fundos/coracaopartido.png" id="2_w7ss2"]
+[ext_resource type="Texture2D" uid="uid://cl1bus0oxnxky" path="res://fundos/passos0.png" id="2_uxlux"]
+[ext_resource type="Texture2D" uid="uid://cgcas6qe7ur46" path="res://fundos/cadeado.png" id="3_k414b"]
+[ext_resource type="Script" uid="uid://ccar5iywysif0" path="res://randomshift.gd" id="4_uxlux"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_moldura"]
 bg_color = Color(1, 1, 1, 1)
@@ -60,9 +62,17 @@ offset_bottom = 203.0
 mouse_filter = 2
 
 [node name="sprite" type="Sprite2D" parent="ColorRect" unique_id=2126792812]
-position = Vector2(22.999998, 95.99999)
+position = Vector2(39, 151.99998)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("2_w7ss2")
+texture = ExtResource("2_uxlux")
+
+[node name="Cadeado" type="Sprite2D" parent="ColorRect" unique_id=1738366787]
+visible = false
+position = Vector2(93, 95)
+rotation = -0.19321333
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("3_k414b")
+script = ExtResource("4_uxlux")
 
 [node name="Titulo" type="Label" parent="." unique_id=1480382428]
 layout_mode = 0
@@ -72,5 +82,6 @@ offset_right = 206.0
 offset_bottom = 246.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
+text = "testando"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -12,8 +12,15 @@ var velocidade = 0
 var velocidade_musica : float = 1.0
 
 const ORDEM_FASES = ["mamae eu quero", "eterno amigo", "coracao partido", "festa"]
+const nomes = {
+	"mamae eu quero": "primeiros passos",
+	"eterno amigo": "eterno amigo",
+	"coracao partido": "coração partido",
+	"festa": "felizes momentos"
+}
 
 var fases_liberadas : int = 1
+var pontuacoes = [0.0,0.0,0.0,0.0]
 
 const ARQUIVO_SAVE = "user://progresso.cfg"
 
@@ -24,10 +31,13 @@ func carregar_progresso() -> void:
 	var cfg = ConfigFile.new()
 	if cfg.load(ARQUIVO_SAVE) != OK: return
 	fases_liberadas = clampi(int(cfg.get_value("progresso", "fases_liberadas", 1)), 1, ORDEM_FASES.size())
+	pontuacoes = cfg.get_value("progresso","pontuacoes", [0.0,0.0,0.0,0.0])
+	print(pontuacoes)
 
 func salvar_progresso() -> void:
 	var cfg = ConfigFile.new()
 	cfg.set_value("progresso", "fases_liberadas", fases_liberadas)
+	cfg.set_value("progresso", "pontuacoes", pontuacoes)
 	var erro = cfg.save(ARQUIVO_SAVE)
 	if erro != OK: push_warning("Nao foi possivel salvar o progresso: %s" % erro)
 
@@ -35,13 +45,13 @@ func fase_liberada(chave: String) -> bool:
 	var i = ORDEM_FASES.find(chave)
 	return i != -1 and i < fases_liberadas
 
-func concluir_fase(chave: String) -> void:
+func concluir_fase(chave: String, pontuacyon) -> void:
 	var i = ORDEM_FASES.find(chave)
 	if i == -1: return
+	if pontuacyon > pontuacoes[ORDEM_FASES.find(chave)]: pontuacoes[ORDEM_FASES.find(chave)] = pontuacyon
 	var novo = maxi(fases_liberadas, mini(i + 2, ORDEM_FASES.size()))
-	if novo != fases_liberadas:
-		fases_liberadas = novo
-		salvar_progresso()
+	fases_liberadas = novo
+	salvar_progresso()
 
 var musicdata = {
 	"coracao partido" = {
@@ -72,7 +82,7 @@ var musicdata = {
 		140,36,36,36,36,10,110,33,110,33 # ending
 		],
 		"imagem": ["res://fundos/coracao0.png","res://fundos/coracao1.png","res://fundos/coracao2.png","res://fundos/coracao3.png"],
-		"max": 600,
+		"max": 550,
 		"avanco debug": 0 #14700
 	},
 	"mamae eu quero" = {

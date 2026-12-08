@@ -219,7 +219,7 @@ func gerar(qual_fase):
 	await get_tree().create_timer(Global.musicdata[qual_fase][\"final\"]-(Global.musicdata[qual_fase][\"avanco debug\"]*0.01), false).timeout
 	print(\"musica encerrada\")
 	print(fase.pontuacao)
-	Global.concluir_fase(qual_fase)
+	Global.concluir_fase(qual_fase,clampf(fase.pontuacao/fase.pontmax,0,1))
 	imagem_de_fundo.sumir()
 	create_tween().tween_property(musica,\"volume_linear\",0,5)
 
